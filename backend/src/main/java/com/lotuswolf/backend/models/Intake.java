@@ -31,6 +31,9 @@ public class Intake {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
+    @Column(length = 1000)
+    private String adminNotes;
+
     // Service dog readiness
     private Boolean ownedDog;
 
@@ -276,6 +279,14 @@ public class Intake {
 
     public void setTherapistPhone(String therapistPhone) {
         this.therapistPhone = therapistPhone;
+    }
+
+    public String getAdminNotes() {
+        return adminNotes;
+    }
+
+    public void setAdminNotes(String adminNotes) {
+        this.adminNotes = adminNotes;
     }
 
     @Override

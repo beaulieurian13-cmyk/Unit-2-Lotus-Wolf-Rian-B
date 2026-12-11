@@ -1,6 +1,7 @@
 package com.lotuswolf.backend.models;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ public class Client {
     private User user;
 
     @OneToMany(mappedBy = "client")
-    @JsonBackReference
+    @JsonManagedReference
     private final List<Intake> intakes = new ArrayList<>();
 
     @Column(length = 40)

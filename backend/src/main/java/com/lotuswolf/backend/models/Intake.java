@@ -1,6 +1,7 @@
 package com.lotuswolf.backend.models;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -18,7 +19,7 @@ public class Intake {
 
     @ManyToOne
     @JoinColumn(name = "client_id")
-    @JsonManagedReference
+    @JsonBackReference
     private Client client;
 
     @Column(length = 20)

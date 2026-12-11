@@ -1,11 +1,15 @@
 package com.lotuswolf.backend.controllers;
 
+import com.lotuswolf.backend.dto.request.IntakeSubmissionDTO;
 import com.lotuswolf.backend.models.Client;
 import com.lotuswolf.backend.models.Intake;
+import com.lotuswolf.backend.models.User;
 import com.lotuswolf.backend.repositories.ClientRepository;
 import com.lotuswolf.backend.repositories.IntakeRepository;
+import com.lotuswolf.backend.repositories.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,10 +20,12 @@ public class IntakeController {
 
     private final IntakeRepository intakeRepository;
     private final ClientRepository clientRepository;
+    private final UserRepository userRepository;
 
-    public IntakeController(IntakeRepository intakeRepository, ClientRepository clientRepository) {
+    public IntakeController(IntakeRepository intakeRepository, ClientRepository clientRepository, UserRepository userRepository) {
         this.intakeRepository = intakeRepository;
         this.clientRepository = clientRepository;
+        this.userRepository = userRepository;
     }
 
 
@@ -52,6 +58,71 @@ public class IntakeController {
         newIntake.setStatus("Submitted");
         Intake savedIntake = intakeRepository.save(newIntake);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake); // 201
+    }
+
+    // POST http://localhost:8080/api/intakes/submit
+    @PostMapping("/submit")
+    @Transactional
+    public ResponseEntity<Intake> submitApplication(@RequestBody IntakeSubmissionDTO form) {
+        // Reuse the user if this email has applied before (clients can reapply)
+        User user = userRepository.findByEmail(form.getEmail()).orElse(null);
+        if (user == null) {
+            user = new User();
+            user.setEmail(form.getEmail());
+            user.setRole("CLIENT");
+        }
+        user.setFirstName(form.getFirstName());
+        user.setLastName(form.getLastName());
+        user = userRepository.save(user);
+
+        // Reuse the client profile if one exists, otherwise create it
+        Client client = clientRepository.findByUser(user).orElse(null);
+        if (client == null) {
+            client = new Client();
+            client.setUser(user);
+        }
+        client.setPreferredName(form.getPreferredName());
+        client.setPhone(form.getPhone());
+        client.setAddress(form.getAddress());
+        client.setCity(form.getCity());
+        client.setState(form.getState());
+        client.setZipCode(form.getZipCode());
+        client = clientRepository.save(client);
+
+        // Every submission is a new intake
+        Intake intake = new Intake();
+        intake.setClient(client);
+        intake.setStatus("Submitted");
+        intake.setOwnedDog(isYes(form.getOwnedDog()));
+        intake.setDailyCare(form.getDailyCare());
+        intake.setParticipateTraining(isYes(form.getParticipateTraining()));
+        intake.setCommitment(isYes(form.getCommitment()));
+        intake.setUnderstandingCommitment(form.getUnderstandingCommitment());
+        intake.setHomeCommitment(isYes(form.getHomeCommitment()));
+        intake.setDogCare(form.getDogCare());
+        intake.setHouseholdSupport(form.getHouseholdSupport());
+        intake.setRuleFollowing(isYes(form.getRuleFollowing()));
+        intake.setBiggestChallenge(form.getBiggestChallenge());
+        intake.setSuccessfulSupport(form.getSuccessfulSupport());
+        intake.setReceiveReady(form.getReceiveReady());
+        intake.setLiveWith(form.getLiveWith());
+        intake.setStableLiving(form.getStableLiving());
+        intake.setEmergencyName(form.getEmergencyName());
+        intake.setEmergencyPhone(form.getEmergencyPhone());
+        intake.setHasTherapist(isYes(form.getHasTherapist()));
+        intake.setTherapistName(form.getTherapistName());
+        intake.setTherapistPhone(form.getTherapistPhone());
+
+        Intake savedIntake = intakeRepository.save(intake);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake); // 201
+    }
+
+
+    private Boolean isYes(String answer) {
+        if (answer == null) {
+            return null;
+        }
+        return answer.equals("Yes");
     }
 
 

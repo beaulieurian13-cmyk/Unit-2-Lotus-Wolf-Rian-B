@@ -1,0 +1,90 @@
+:root {
+  /* Purples */
+  --purple-dark: #2a1454;   /* header, footer, buttons */
+  --purple: #6a2fb8;        /* hover states */
+  --purple-light: #e6dcf5;  /* page background */
+  --purple-panel: #d6c7ee;  /* content panels */
+  --text-dark: #1e1240;     /* body text */
+
+  /* Brand orange: change --orange to update it everywhere */
+  --orange: #b5521c;
+  --orange-card: var(--orange);
+  --orange-button: var(--orange);
+  --orange-hover: var(--orange);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--purple-light);
+  color: var(--text-dark);
+}
+
+main {
+  flex: 1;
+  width: calc(100% - 48px);
+  max-width: 1400px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: var(--purple-panel);
+  color: var(--text-dark);
+  border-radius: 12px;
+}
+
+/* ===== Headings ===== */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Petit Formal Script", cursive;
+  font-weight: normal;
+  font-size: 24px;
+  font-style: normal;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-family: "Cinzel", serif;
+  font-size: 45px;
+  color: var(--orange-button);
+  -webkit-text-stroke: 1px #ffffff;
+  paint-order: stroke fill; /* outline behind the letters so they stay full */
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.45),
+    0 0 16px rgba(201, 182, 239, 0.6);
+}
+
+h2 {
+  font-size: 30px;
+  color: var(--purple-dark);
+}
+
+h3 {
+  color: var(--purple-dark);
+}
+h1,h2, h3 { font-weight: bold; }
+
+/* White text on orange cards */
+.home-page-text,
+.home-page-text h3,
+.core-values li,
+.core-values li h3,
+.question-list-side li {
+  color: #ffffff;
+}
+
+/* ===== Media queries ===== */
+@media (max-width: 700px) {
+  main {
+    width: calc(100% - 16px);
+    margin: 8px auto;
+    padding: 12px;
+  }
+}

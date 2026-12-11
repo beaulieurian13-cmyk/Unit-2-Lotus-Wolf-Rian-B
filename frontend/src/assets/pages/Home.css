@@ -1,0 +1,116 @@
+/* ===== Home page ===== */
+.home-page {
+  padding: 30px;
+}
+
+.home-page-title {
+  text-align: center;
+  width: 100%;
+  margin: 0 auto 40px;
+  max-width: 900px;
+}
+
+.home-page-title h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.home-page-title p {
+  line-height: 1.6;
+}
+
+/* ===== Logo + text boxes (same size, side by side) ===== */
+.home-page-pic-text {
+  display: flex;
+  align-items: stretch;
+  gap: 50px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-pic,
+.home-page-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.logo-pic {
+  --logo-frame: #1b2a5e;
+  background-color: var(--logo-frame);
+  border-radius: 12px;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.logo-pic img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  height: auto; /* 100% stretched and cropped the logo */
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.home-page-text {
+  padding: 36px;
+  background-color: var(--orange-card);
+  border-radius: 12px;
+}
+
+.home-page-text h3 {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.home-page-text p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+}
+
+.home-page-text a {
+  display: inline-block;
+  padding: 14px 32px;
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.home-page-text a:hover {
+  background-color: var(--purple);
+}
+
+/* ===== Media queries ===== */
+
+/* Tablets and phones: stack the boxes */
+@media (max-width: 800px) {
+  .home-page {
+    padding: 20px;
+  }
+
+  .home-page-pic-text {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .logo-pic {
+    width: min(100%, 400px);
+  }
+
+  .home-page-text h3 {
+    font-size: 28px;
+  }
+
+  .home-page-text p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+}

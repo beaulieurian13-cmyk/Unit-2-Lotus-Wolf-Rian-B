@@ -1,0 +1,199 @@
+/* ===== Application form ===== */
+
+.application-form {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.applicant-info,
+.service-dog-readiness {
+  display: block;
+}
+
+/* ===== Form cards ===== */
+.form-section {
+  background-color: var(--orange-card);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin: 0 0 24px;
+  min-width: 0;
+}
+
+.form-section h3 {
+  color: #ffffff;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+/* ===== Two-column grid ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 32px;
+}
+
+/* Full-width rows: intro text, text areas, file upload */
+.form-grid > p,
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field > label,
+.form-field .question {
+  font-weight: bold;
+  text-align: left;
+  margin: 0 0 6px;
+  color: #ffffff;
+}
+
+/* ===== Required marker ===== */
+.required {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* ===== Inputs ===== */
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 6px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text-dark);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--purple-dark);
+}
+
+/* ===== Radio pills ===== */
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.radio-options input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-options label {
+  display: inline-block;
+  padding: 8px 18px;
+  background-color: #ffffff;
+  border: 2px solid var(--purple-dark);
+  border-radius: 6px;
+  color: var(--purple-dark);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.radio-options label:hover {
+  background-color: var(--purple-light);
+}
+
+.radio-options input[type="radio"]:checked + label {
+  background-color: var(--purple-dark);
+  color: #ffffff;
+}
+
+/* Keyboard focus */
+.radio-options input[type="radio"]:focus-visible + label {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ===== Error messages ===== */
+.error-message {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin: 0 0 10px;
+  animation: slideDown 0.15s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 10px 24px;
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--purple);
+}
+
+.button-container {
+  display: flex;
+  gap: 12px;
+}
+
+.button-container button:last-child {
+  margin-left: auto;
+}
+
+/* ===== Media queries ===== */
+
+/* Phones: one column */
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-form {
+    padding: 0;
+  }
+
+  .form-section {
+    padding: 20px 16px;
+  }
+}
+

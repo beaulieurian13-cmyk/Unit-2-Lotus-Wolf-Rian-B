@@ -3,8 +3,11 @@ import Button from "../component/application/form-structure/FormButton.jsx";
 import ServiceDogReadiness from "../component/application/pages/ServiceDogReadiness.jsx";
 import SupportNetwork from "../component/application/pages/SupportNetwork.jsx";
 import TherapistInfo from "../component/application/pages/TherapistInfo.jsx";
+import FormUpdateError from "../component/application/form-structure/FormUpdateError.jsx";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
+const API_URL = "http://localhost:8080/api";
 
 const blankFormData = {
   //applicantInfo
@@ -81,65 +84,74 @@ const Application = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({ ...blankFormData });
   const [fileUpload, setFileUpload] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
-  
- 
+  const [formUpdateError, setFormUpdateError] = useState("");
+  const navigate = useNavigate();
 
   const isBlank = (value) => typeof value === "string" && value.trim() === "";
 
   const isValidPhone = (value) => /^\d{3}-?\d{3}-?\d{4}$/.test(value.trim());
 
-  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  const isValidEmail = (value) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
   const isValidZip = (value) => /^\d{5}$/.test(value.trim());
 
   const phoneFields = ["phone", "therapistPhone", "emergencyPhone"];
-  const shortAnswerFields = ["biggestChallenge", "successfulSupport", "receiveReady"];
+  const shortAnswerFields = [
+    "biggestChallenge",
+    "successfulSupport",
+    "receiveReady",
+  ];
 
-const getStepErrors = (step) => {
+  const getStepErrors = (step) => {
     const errors = {};
 
     stepFields[step].forEach((field) => {
-        const value = formData[field];
+      const value = formData[field];
 
-        if (isBlank(value)) {
-            errors[field] = "This field is required";
-            return;
-        }
+      if (isBlank(value)) {
+        errors[field] = "This field is required";
+        return;
+      }
 
-        if (phoneFields.includes(field) && !isValidPhone(value)) {
-            errors[field] = "Please enter a valid phone number (e.g. 618-920-5555)";
-            return;
-        }
+      if (phoneFields.includes(field) && !isValidPhone(value)) {
+        errors[field] = "Please enter a valid phone number (e.g. 618-920-5555)";
+        return;
+      }
 
-        if (field === "email" && !isValidEmail(value)) {
-            errors[field] = "Please enter a valid email address";
-            return;
-        }
+      if (field === "email" && !isValidEmail(value)) {
+        errors[field] = "Please enter a valid email address";
+        return;
+      }
 
-        if (field === "zipCode" && !isValidZip(value)) {
-            errors[field] = "Please enter a valid 5-digit zip code";
-            return;
-        }
+      if (field === "zipCode" && !isValidZip(value)) {
+        errors[field] = "Please enter a valid 5-digit zip code";
+        return;
+      }
 
-        if (shortAnswerFields.includes(field)) {
-            const length = value.trim().length;
-            if (length < 50) {
-                errors[field] = `Please write at least 50 characters (currently ${length})`;
-            } else if (length > 500) {
-                errors[field] = `Please keep your answer under 500 characters (currently ${length})`;
-            }
+      if (shortAnswerFields.includes(field)) {
+        const length = value.trim().length;
+        if (length < 50) {
+          errors[field] =
+            `Please write at least 50 characters (currently ${length})`;
+        } else if (length > 500) {
+          errors[field] =
+            `Please keep your answer under 500 characters (currently ${length})`;
         }
+      }
     });
 
     if (step === 3 && !fileUpload) {
-        errors.therapistLetter = "Please upload a pdf of a letter from your therapist";
+      errors.therapistLetter =
+        "Please upload a pdf of a letter from your therapist";
     }
 
     return errors;
-};
+  };
 
- const handleChange = (event) => {
+  const handleChange = (event) => {
     const { id, name, value } = event.target;
     const key = name || id;
     setFormData((prevFormData) => ({
@@ -148,43 +160,72 @@ const getStepErrors = (step) => {
     }));
   };
 
+  const buildErrorNotice = (errors) => {
+    const count = Object.keys(errors).length;
+    const message = `Please fix the ${count} highlighted ${count === 1 ? "field" : "fields"} before continuing.`;
+    setFormUpdateError(message);
+    return message;
+  };
+
   const handleNext = () => {
     const errors = getStepErrors(currentStep);
 
     if (Object.keys(errors).length === 0) {
-        setFieldErrors({});
-        setCurrentStep((prevStep) => prevStep + 1);
+      setFieldErrors({});
+      setFormUpdateError("");
+      setCurrentStep((prevStep) => prevStep + 1);
     } else {
-        setFieldErrors(errors);
+      setFieldErrors(errors);
+      setFormUpdateError(buildErrorNotice(errors));
     }
-};
+  };
 
- const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const errors = getStepErrors(currentStep);
 
-    if (Object.keys(errors).length === 0) {
-        setFieldErrors({});
-        setFormData(blankFormData);
-        setFileUpload(null);
-        setCurrentStep(0);
-    } else {
-        setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setFormUpdateError(buildErrorNotice(errors));
+      return;
     }
-};
+
+    setFieldErrors({});
+    setFormUpdateError("");
+    setIsSubmitting(true);
+   
+
+    try {
+      const response = await fetch(`${API_URL}/intakes/submit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server responded with ${response.status}`);
+      }
+      navigate("/application/thank-you");
+         } catch {
+      setFormUpdateError(
+        "Something went wrong and your application was not saved. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const isLastStep = currentStep === 3;
 
   return (
     <section className="application-form">
       <h2>Application</h2>
-      <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
         {currentStep === 0 && (
-          <ApplicantInfo            
+          <ApplicantInfo
             formData={formData}
             handleChange={handleChange}
-            fieldErrors={fieldErrors}   
-            
+            fieldErrors={fieldErrors}
           />
         )}
         {currentStep === 1 && (
@@ -195,21 +236,27 @@ const getStepErrors = (step) => {
           />
         )}
         {currentStep === 2 && (
-          <SupportNetwork           
-          formData={formData} 
-          handleChange={handleChange}
-          fieldErrors={fieldErrors}
-           />
+          <SupportNetwork
+            formData={formData}
+            handleChange={handleChange}
+            fieldErrors={fieldErrors}
+          />
         )}
         {currentStep === 3 && (
-          <TherapistInfo 
-          formData={formData} 
-          handleChange={handleChange}
-          fileUpload={fileUpload}
-          setFileUpload={setFileUpload}
-          fieldErrors={fieldErrors}
-           />
+          <TherapistInfo
+            formData={formData}
+            handleChange={handleChange}
+            fileUpload={fileUpload}
+            setFileUpload={setFileUpload}
+            fieldErrors={fieldErrors}
+          />
         )}
+
+        <FormUpdateError
+          message={formUpdateError}
+          onClose={() => setFormUpdateError("")}
+        />
+
         <div className="button-container">
           {currentStep > 0 && (
             <Button
@@ -218,26 +265,28 @@ const getStepErrors = (step) => {
               classes="buttons"
               handleClick={() => {
                 setFieldErrors({});
-                setCurrentStep(currentStep - 1)}}
+                setFormUpdateError("");
+                setCurrentStep(currentStep - 1);
+              }}
             />
           )}
 
           {isLastStep ? (
             <Button
-              label="Submit"
+              key="submit"
+              label={isSubmitting ? "Submitting..." : "Submit"}
               type="submit"
               classes="buttons"
-              handleClick={handleSubmit}
-            />
+             />
           ) : (
             <Button
+              key="next"
               label="Next"
               type="button"
               classes="buttons"
               handleClick={handleNext}
             />
           )}
-          
         </div>
       </form>
     </section>

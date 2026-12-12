@@ -55,7 +55,7 @@ public class IntakeController {
             return ResponseEntity.notFound().build(); // 404
         }
         newIntake.setClient(client);
-        newIntake.setStatus("Submitted");
+        newIntake.setStatus("Needs Review");
         Intake savedIntake = intakeRepository.save(newIntake);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake); // 201
     }
@@ -92,7 +92,7 @@ public class IntakeController {
         // Every submission is a new intake
         Intake intake = new Intake();
         intake.setClient(client);
-        intake.setStatus("Submitted");
+        intake.setStatus("Needs Review");
         intake.setOwnedDog(isYes(form.getOwnedDog()));
         intake.setDailyCare(form.getDailyCare());
         intake.setParticipateTraining(isYes(form.getParticipateTraining()));

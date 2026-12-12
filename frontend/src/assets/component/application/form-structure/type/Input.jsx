@@ -6,7 +6,7 @@ const Input = ({ id, label, type, value, min, required, handleChange, error }) =
     <div className="form-field">
       <label htmlFor={id}>
         {label}
-        {required && error && <span className="required">*</span>}
+        {required && error && <span className="required">✱</span>}
       </label>
       <input
         id={id}

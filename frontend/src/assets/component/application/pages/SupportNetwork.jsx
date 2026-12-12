@@ -5,13 +5,9 @@ import FormSection from "../form-structure/styling/FormSection";
 const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
   return (
     <>
-    
-    <FormSection
-      title="Support Network"
-      classes="SupportNetworkPage">
-      
-      <p>Please provide information about your support network:</p>
-   
+      <FormSection title="Support Network" classes="SupportNetworkPage">
+        <p>Please provide information about your support network:</p>
+
         <Radio
           id="liveWith"
           name="liveWith"
@@ -21,7 +17,7 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
             "Spouse/Partner",
             "Family",
             "Roommate(s)",
-            "other",
+            "Other",
           ]}
           value={formData.liveWith}
           required
@@ -38,9 +34,9 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
           handleChange={handleChange}
           error={fieldErrors.stableLiving}
         />
-        </FormSection>
-        
-        <FormSection title="Emergency Contact">       
+      </FormSection>
+
+      <FormSection title="Emergency Contact">
         <Input
           id="emergencyName"
           label="Emergency Contact Name"
@@ -59,8 +55,7 @@ const SupportNetwork = ({ formData, handleChange, fieldErrors }) => {
           handleChange={handleChange}
           error={fieldErrors.emergencyPhone}
         />
-     
-    </FormSection>
+      </FormSection>
     </>
   );
 };

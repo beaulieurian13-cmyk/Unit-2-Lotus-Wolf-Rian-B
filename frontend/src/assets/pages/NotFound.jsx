@@ -1,7 +1,7 @@
-import MessagePage from "../component/layout/MessagePage.jsx";
+import Message from "../component/layout/Message.jsx";
 
 const NotFound = () => (
-  <MessagePage
+  <Message
     title="Page not found"
     message="Sorry, we couldn't find that page. It may have moved, or the address may be mistyped."
     buttons={[

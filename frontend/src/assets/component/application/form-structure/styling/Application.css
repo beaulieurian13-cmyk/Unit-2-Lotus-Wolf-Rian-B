@@ -59,16 +59,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  margin-left: 6px;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.4rem;
+  padding: 0;
   border-radius: 50%;
-  background-color: var(--purple-dark);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 900;
+  color: var(--color-error);
+  font-size: 1rem;
+  font-weight: bold;
   line-height: 1;
   vertical-align: middle;
+  background-color: #ffffff;
 }
 
 /* ===== Inputs ===== */
@@ -114,7 +115,9 @@ textarea:focus {
   color: var(--purple-dark);
   cursor: pointer;
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .radio-options label:hover {
@@ -133,7 +136,7 @@ textarea:focus {
 }
 
 /* ===== Error messages ===== */
-.error-message, .required {
+.error-message {
   display: inline-block;
   align-self: flex-start;
   background-color: #ffffff;
@@ -159,18 +162,18 @@ textarea:focus {
 
 .form-update-error {
   position: fixed;
-  bottom: 1.5rem;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 1000;
   display: flex;
   align-items: center;
   gap: 1rem;
   max-width: 90%;
   padding: 0.9rem 1.25rem;
-  background-color: #120e33; /* navy */
+  background-color: #120e33;
   color: #ffffff;
-  border-left: 6px solid #b84a12; /* burnt orange */
+  border-left: 6px solid #b84a12;
   border-radius: 8px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   animation: form-update-error-slide-up 0.3s ease-out;
@@ -193,20 +196,16 @@ textarea:focus {
   color: #d9692b;
 }
 
-@keyframes form-update-error-slide-up {
+@@keyframes form-update-error-slide-up {
   from {
     opacity: 0;
-    transform: translate(-50%, 20px);
+    transform: translate(-50%, -40%);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, -50%);
   }
 }
-
-
-
-
 /* ===== Buttons ===== */
 button {
   padding: 10px 24px;

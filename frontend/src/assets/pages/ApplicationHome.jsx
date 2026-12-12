@@ -80,7 +80,7 @@ const stepFields = {
   3: ["hasTherapist", "therapistName", "therapistPhone"],
 };
 
-const Application = () => {
+const ApplicationHome = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({ ...blankFormData });
   const [fileUpload, setFileUpload] = useState(null);
@@ -193,7 +193,6 @@ const Application = () => {
     setFieldErrors({});
     setFormUpdateError("");
     setIsSubmitting(true);
-   
 
     try {
       const response = await fetch(`${API_URL}/intakes/submit`, {
@@ -206,7 +205,7 @@ const Application = () => {
         throw new Error(`Server responded with ${response.status}`);
       }
       navigate("/application/thank-you");
-         } catch {
+    } catch {
       setFormUpdateError(
         "Something went wrong and your application was not saved. Please try again.",
       );
@@ -220,7 +219,7 @@ const Application = () => {
   return (
     <section className="application-form">
       <h2>Application</h2>
-    <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate>
         {currentStep === 0 && (
           <ApplicantInfo
             formData={formData}
@@ -277,7 +276,7 @@ const Application = () => {
               label={isSubmitting ? "Submitting..." : "Submit"}
               type="submit"
               classes="buttons"
-             />
+            />
           ) : (
             <Button
               key="next"
@@ -293,4 +292,4 @@ const Application = () => {
   );
 };
 
-export default Application;
+export default ApplicationHome;

@@ -122,7 +122,7 @@ public class IntakeController {
         if (answer == null) {
             return null;
         }
-        return answer.equals("Yes");
+        return answer.equalsIgnoreCase("Yes");
     }
 
 

@@ -5,7 +5,7 @@ const Radio = ({ id, label, name, options, value, required, handleChange, error,
     <div className={fullWidth ? "form-field full" : "form-field"}>
       <p className="question">
         {label}
-        {required && error &&<span className="required">*</span>}
+        {required && error &&<span className="required">✱</span>}
       </p>
       <div className="radio-options">
         {options.map((option) => (

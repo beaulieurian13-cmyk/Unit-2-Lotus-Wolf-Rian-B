@@ -6,7 +6,7 @@ const TextArea = ({ id, label, value, required, handleChange, error }) => {
     <div className="form-field full">
       <label htmlFor={id}>
         {label}
-        {required && <span className="required">*</span>}
+        {required && error && <span className="required">*</span>}
       </label>
       <textarea
         id={id}

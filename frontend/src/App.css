@@ -1,4 +1,5 @@
 :root {
+
   /* Purples */
   --purple-dark: #2a1454;   /* header, footer, buttons */
   --purple: #6a2fb8;        /* hover states */
@@ -11,6 +12,17 @@
   --orange-card: var(--orange);
   --orange-button: var(--orange);
   --orange-hover: var(--orange);
+  --color-error: #2a5bc0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
 }
 
 * {

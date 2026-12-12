@@ -11,7 +11,7 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
         title= "Applicant Information"
         classes="input"
         >
-        <p>Please fill out the following information. Fields marked <span className="required">*</span> are required.</p>
+        <p>Please fill out the following information. </p>
         
         <Input
           id="firstName"

@@ -15,7 +15,7 @@ const UploadFile = ({ fileUpload, setFileUpload, error }) => {
     <div className="form-field full">
       <label htmlFor="therapistLetter">
         Please submit your letter from your therapist
-        <span className="required">*</span>
+        <span className="required">✱</span>
       </label>
       <input
         id="therapistLetter"
@@ -23,7 +23,7 @@ const UploadFile = ({ fileUpload, setFileUpload, error }) => {
         type="file"
         onChange={handleFileChange}
       />
-      {fileUpload && <p>Letter has been uploaded</p>}
+      {fileUpload && error && <p>Letter has been uploaded</p>}
       <InputErrorMessage hasError={!!error} msg={error} />
     </div>
   );

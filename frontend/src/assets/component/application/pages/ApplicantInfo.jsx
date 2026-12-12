@@ -5,14 +5,9 @@ import Input from "../form-structure/type/Input";
 const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
   return (
     <div className="applicant-info">
-      
+      <FormSection title="Applicant Information" classes="input">
+        <p>Please fill out the following information.</p>
 
-      <FormSection
-        title= "Applicant Information"
-        classes="input"
-        >
-        <p>Please fill out the following information. </p>
-        
         <Input
           id="firstName"
           label="First Name"
@@ -22,7 +17,7 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           handleChange={handleChange}
           error={fieldErrors.firstName}
         />
-        
+
         <Input
           id="lastName"
           label="Last Name"
@@ -39,7 +34,7 @@ const ApplicantInfo = ({ formData, handleChange, fieldErrors }) => {
           value={formData.preferredName}
           handleChange={handleChange}
         />
-         <Input
+        <Input
           id="phone"
           label="Phone Number"
           type="tel"

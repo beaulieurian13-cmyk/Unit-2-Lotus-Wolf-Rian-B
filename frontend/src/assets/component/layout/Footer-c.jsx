@@ -11,7 +11,7 @@ const Footer = () => {
           </p>
           <p>
             Email:{" "}
-            <a href="mailto:lifelineservices@gmail.com">lifelineservices@gmail.com</a>
+            <a href="mailto:lifelineservices@gmail.com">lotuswolffoundation@gmail.com</a>
           </p>
           <p className="copyright">
             &copy; {new Date().getFullYear()} Lotus Wolf Foundation. All rights reserved.

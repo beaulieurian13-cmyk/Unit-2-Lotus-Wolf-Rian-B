@@ -6,7 +6,7 @@ import AboutPage from "./assets/pages/About.jsx";
 import Application from "./assets/pages/Application.jsx";
 import { Routes, Route, Navigate, } from "react-router";
 import "./index.css";
-
+import ThankYou from "./assets/pages/ThankYou.jsx";
 function App() {
   
   const [question, setQuestion] = useState([]);
@@ -42,6 +42,7 @@ function App() {
             handleAddQuestion={handleAddQuestion}
             handleDeleteQuestion={handleDeleteQuestion}/>} />
           <Route path="/application" element={<Application/>}/>
+          <Route path="/thank-you" element={<ThankYou/>}/>
           <Route path="*" element={<Navigate to="/"/>} />
         </Routes>
       </main>

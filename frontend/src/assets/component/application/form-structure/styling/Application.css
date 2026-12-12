@@ -234,14 +234,14 @@ button:hover {
   text-align: center;
 }
 
-.thank-you-buttons {
+.thank-you {
+  text-align: center;
+  min-height: 60vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  align-items: center;
 }
-
 /* ===== Media queries ===== */
 
 /* Phones: one column */

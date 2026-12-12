@@ -196,7 +196,7 @@ textarea:focus {
   color: #d9692b;
 }
 
-@@keyframes form-update-error-slide-up {
+@keyframes form-update-error-slide-up {
   from {
     opacity: 0;
     transform: translate(-50%, -40%);

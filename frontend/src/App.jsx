@@ -4,7 +4,7 @@ import Header from "./assets/component/layout/Header-c.jsx";
 import Footer from "./assets/component/layout/Footer-c.jsx";
 import HomePage from "./assets/pages/Home.jsx";
 import AboutPage from "./assets/pages/About.jsx";
-import Application from "./assets/pages/ApplicationHome.jsx";
+import ApplicationHome from "./assets/pages/ApplicationHome.jsx";
 import { Routes, Route } from "react-router";
 import "./index.css";
 import ThankYou from "./assets/component/application/pages/ThankYou.jsx";
@@ -44,7 +44,7 @@ function App() {
               />
             }
           />
-          <Route path="/application" element={<Application />} />
+          <Route path="/application" element={<ApplicationHome />} />
           <Route path="/application/thank-you" element={<ThankYou />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

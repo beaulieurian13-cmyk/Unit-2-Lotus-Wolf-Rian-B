@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import "./Layout-c.css";
 
 const Footer = () => {
@@ -38,10 +39,12 @@ const Footer = () => {
         </div>
 
         <div className="footer-logo">
-          <img
-            src={`${import.meta.env.BASE_URL}LotusWolfFoundationIcon.png`}
-            alt="Lotus Wolf Foundation logo"
-          />
+          <Link to="/admin/applications">
+            <img
+              src={`${import.meta.env.BASE_URL}LotusWolfFoundationIcon.png`}
+              alt="Lotus Wolf Foundation logo"
+            />
+          </Link>
         </div>
       </div>
     </footer>

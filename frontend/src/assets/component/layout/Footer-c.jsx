@@ -39,7 +39,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-logo">
-          <Link to="/admin/applications">
+          <Link to="/admin">
             <img
               src={`${import.meta.env.BASE_URL}LotusWolfFoundationIcon.png`}
               alt="Lotus Wolf Foundation logo"

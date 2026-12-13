@@ -1,4 +1,6 @@
 import { useState } from "react";
+import ListApplications from "./assets/admin/pages/ListApplications.jsx";
+import AdminHome from "./assets/pages/AdminHome.jsx";
 import NotFound from "./assets/pages/NotFound.jsx";
 import Header from "./assets/component/layout/Header-c.jsx";
 import Footer from "./assets/component/layout/Footer-c.jsx";
@@ -45,6 +47,8 @@ function App() {
             }
           />
           <Route path="/application" element={<ApplicationHome />} />
+          <Route path="/admin" element={<AdminHome />} />
+          <Route path="/admin/applications" element={<ListApplications />} />
           <Route path="/application/thank-you" element={<ThankYou />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

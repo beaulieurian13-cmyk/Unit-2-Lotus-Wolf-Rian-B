@@ -6,8 +6,7 @@ import TherapistInfo from "../component/application/pages/TherapistInfo.jsx";
 import FormUpdateError from "../component/application/form-structure/FormUpdateError.jsx";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-
-const API_URL = "http://localhost:8080/api";
+import API_URL from "../../config/api.js";
 
 const blankFormData = {
   //applicantInfo

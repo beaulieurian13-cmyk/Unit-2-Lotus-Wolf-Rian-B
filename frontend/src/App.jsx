@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ListApplications from "./assets/admin/pages/ListApplications.jsx";
+import Review from "./assets/admin/pages/Review.jsx";
 import AdminHome from "./assets/pages/AdminHome.jsx";
 import NotFound from "./assets/pages/NotFound.jsx";
 import Header from "./assets/component/layout/Header-c.jsx";
@@ -10,6 +11,7 @@ import ApplicationHome from "./assets/pages/ApplicationHome.jsx";
 import { Routes, Route } from "react-router";
 import "./index.css";
 import ThankYou from "./assets/component/application/pages/ThankYou.jsx";
+
 function App() {
   const [question, setQuestion] = useState([]);
   const [currentQuestion, setCurrentQuestion] = useState("");
@@ -47,8 +49,11 @@ function App() {
             }
           />
           <Route path="/application" element={<ApplicationHome />} />
-          <Route path="/admin" element={<AdminHome />} />
-          <Route path="/admin/applications" element={<ListApplications />} />
+          <Route path="/admin" element={<AdminHome />}>
+            <Route path="applications" element={<ListApplications />} />
+            <Route path="review" element={<Review />} />
+          </Route>
+
           <Route path="/application/thank-you" element={<ThankYou />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

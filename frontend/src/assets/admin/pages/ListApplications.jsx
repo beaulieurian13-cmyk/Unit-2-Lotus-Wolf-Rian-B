@@ -1,6 +1,19 @@
 import { useState, useEffect } from "react";
 import API_URL from "../../../config/api.js";
 
+const formatDate = (dateText) => {
+  return new Date(dateText).toLocaleDateString();
+};
+
+const formatName = (firstName, lastName, preferredName) => {
+  let fullName = firstName + " " + lastName;
+  if (preferredName && preferredName.trim() !== firstName.trim()) {
+    fullName = fullName + " (" + preferredName + ")";
+  }
+
+  return fullName;
+};
+
 const ListApplications = () => {
   const [applications, setApplications] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");

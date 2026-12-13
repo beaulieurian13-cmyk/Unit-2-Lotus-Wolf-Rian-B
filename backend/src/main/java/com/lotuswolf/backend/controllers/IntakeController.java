@@ -32,7 +32,7 @@ public class IntakeController {
     // GET http://localhost:8080/api/intakes
     @GetMapping
     public ResponseEntity<List<Intake>> getAllIntakes() {
-        return ResponseEntity.ok(intakeRepository.findAll()); // 200
+        return ResponseEntity.ok(intakeRepository.findAll());
     }
 
 
@@ -41,9 +41,9 @@ public class IntakeController {
     public ResponseEntity<Intake> getIntakeById(@PathVariable int id) {
         Intake intake = intakeRepository.findById(id).orElse(null);
         if (intake == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(intake); // 200
+        return ResponseEntity.ok(intake);
     }
 
 

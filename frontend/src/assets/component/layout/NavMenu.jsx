@@ -1,4 +1,3 @@
-
 import { NavLink } from "react-router";
 
 const NavMenu = () => {
@@ -20,8 +19,6 @@ const NavMenu = () => {
             Application
           </NavLink>
         </li>
-
-        {/* <li><Link className="link" to =""></Link></li> */}
       </ul>
     </nav>
   );

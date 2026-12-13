@@ -1,6 +1,7 @@
 package com.lotuswolf.backend.controllers;
 
 import com.lotuswolf.backend.dto.request.IntakeSubmissionDTO;
+import com.lotuswolf.backend.dto.response.IntakeSummaryDTO;
 import com.lotuswolf.backend.models.Client;
 import com.lotuswolf.backend.models.Intake;
 import com.lotuswolf.backend.models.User;
@@ -12,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -31,8 +33,23 @@ public class IntakeController {
 
     // GET http://localhost:8080/api/intakes
     @GetMapping
-    public ResponseEntity<List<Intake>> getAllIntakes() {
-        return ResponseEntity.ok(intakeRepository.findAll());
+    public ResponseEntity<List<IntakeSummaryDTO>> getAllIntakes() {
+        List<IntakeSummaryDTO> summaries = new ArrayList<>();
+        for (Intake intake : intakeRepository.findAll()) {
+            IntakeSummaryDTO summary = new IntakeSummaryDTO();
+            summary.setId(intake.getId());
+            Client client = intake.getClient();
+            User user = client.getUser();
+            summary.setFirstName(user.getFirstName());
+            summary.setLastName(user.getLastName());
+            summary.setPreferredName(client.getPreferredName());
+            summary.setSubmittedAt(intake.getSubmittedAt());
+            summary.setStatus(intake.getStatus());
+            summary.setAdminNotes(intake.getAdminNotes());
+            summaries.add(summary);
+        }
+        return ResponseEntity.ok(summaries);
+
     }
 
 

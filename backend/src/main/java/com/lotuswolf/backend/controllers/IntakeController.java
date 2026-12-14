@@ -102,6 +102,11 @@ public class IntakeController {
     @PostMapping("/submit")
     @Transactional
     public ResponseEntity<Intake> submitApplication(@RequestBody IntakeSubmissionDTO form) {
+        // The program requires consistent therapy; reject "No" even if the form check is skipped
+        Boolean hasTherapist = isYes(form.getHasTherapist());
+        if (hasTherapist == null || !hasTherapist) {
+            return ResponseEntity.badRequest().build(); 
+        }
         // Reuse the user if this email has applied before (clients can reapply)
         User user = userRepository.findByEmail(clean(form.getEmail())).orElse(null);
         if (user == null) {

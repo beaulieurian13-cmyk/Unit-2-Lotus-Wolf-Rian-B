@@ -1,6 +1,7 @@
 package com.lotuswolf.backend.controllers;
 
 import com.lotuswolf.backend.dto.request.IntakeSubmissionDTO;
+import com.lotuswolf.backend.dto.response.IntakeDetailDTO;
 import com.lotuswolf.backend.dto.response.IntakeSummaryDTO;
 import com.lotuswolf.backend.models.Client;
 import com.lotuswolf.backend.models.Intake;
@@ -52,16 +53,30 @@ public class IntakeController {
 
     }
 
-
     // GET http://localhost:8080/api/intakes/1
     @GetMapping("/{id}")
-    public ResponseEntity<Intake> getIntakeById(@PathVariable int id) {
+    public ResponseEntity<IntakeDetailDTO> getIntakeById(@PathVariable int id) {
         Intake intake = intakeRepository.findById(id).orElse(null);
         if (intake == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(intake);
+        Client client = intake.getClient();
+        User user = client.getUser();
+
+        IntakeDetailDTO detail = new IntakeDetailDTO();
+        detail.setIntake(intake);
+        detail.setFirstName(user.getFirstName());
+        detail.setLastName(user.getLastName());
+        detail.setEmail(user.getEmail());
+        detail.setPreferredName(client.getPreferredName());
+        detail.setPhone(client.getPhone());
+        detail.setAddress(client.getAddress());
+        detail.setCity(client.getCity());
+        detail.setState(client.getState());
+        detail.setZipCode(client.getZipCode());
+        return ResponseEntity.ok(detail);
     }
+
 
 
     // POST http://localhost:8080/api/intakes?clientId=1
@@ -69,12 +84,12 @@ public class IntakeController {
     public ResponseEntity<Intake> createIntake(@RequestParam int clientId, @RequestBody Intake newIntake) {
         Client client = clientRepository.findById(clientId).orElse(null);
         if (client == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
         newIntake.setClient(client);
         newIntake.setStatus("Needs Review");
         Intake savedIntake = intakeRepository.save(newIntake);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake); // 201
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake);
     }
 
     // POST http://localhost:8080/api/intakes/submit
@@ -131,7 +146,7 @@ public class IntakeController {
         intake.setTherapistPhone(form.getTherapistPhone());
 
         Intake savedIntake = intakeRepository.save(intake);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake); // 201
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake);
     }
 
 
@@ -148,7 +163,7 @@ public class IntakeController {
     public ResponseEntity<Intake> updateIntakeReview(@PathVariable int id, @RequestBody Intake reviewChanges) {
         Intake intake = intakeRepository.findById(id).orElse(null);
         if (intake == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
         if (reviewChanges.getStatus() != null) {
             intake.setStatus(reviewChanges.getStatus());
@@ -157,7 +172,7 @@ public class IntakeController {
             intake.setAdminNotes(reviewChanges.getAdminNotes());
         }
         Intake updatedIntake = intakeRepository.save(intake);
-        return ResponseEntity.ok(updatedIntake); // 200
+        return ResponseEntity.ok(updatedIntake);
     }
 
 
@@ -165,9 +180,9 @@ public class IntakeController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteIntake(@PathVariable int id) {
         if (!intakeRepository.existsById(id)) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
         intakeRepository.deleteById(id);
-        return ResponseEntity.noContent().build(); // 204
+        return ResponseEntity.noContent().build();
     }
 }

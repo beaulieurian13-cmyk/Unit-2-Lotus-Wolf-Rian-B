@@ -97,14 +97,14 @@ public class IntakeController {
     @Transactional
     public ResponseEntity<Intake> submitApplication(@RequestBody IntakeSubmissionDTO form) {
         // Reuse the user if this email has applied before (clients can reapply)
-        User user = userRepository.findByEmail(form.getEmail()).orElse(null);
+        User user = userRepository.findByEmail(clean(form.getEmail())).orElse(null);
         if (user == null) {
             user = new User();
-            user.setEmail(form.getEmail());
+            user.setEmail(clean(form.getEmail()));
             user.setRole("CLIENT");
         }
-        user.setFirstName(form.getFirstName());
-        user.setLastName(form.getLastName());
+        user.setFirstName(clean(form.getFirstName()));
+        user.setLastName(clean(form.getLastName()));
         user = userRepository.save(user);
 
         // Reuse the client profile if one exists, otherwise create it
@@ -113,12 +113,12 @@ public class IntakeController {
             client = new Client();
             client.setUser(user);
         }
-        client.setPreferredName(form.getPreferredName());
-        client.setPhone(form.getPhone());
-        client.setAddress(form.getAddress());
-        client.setCity(form.getCity());
-        client.setState(form.getState());
-        client.setZipCode(form.getZipCode());
+        client.setPreferredName(clean(form.getPreferredName()));
+        client.setPhone(clean(form.getPhone()));
+        client.setAddress(clean(form.getAddress()));
+        client.setCity(clean(form.getCity()));
+        client.setState(clean(form.getState()));
+        client.setZipCode(clean(form.getZipCode()));
         client = clientRepository.save(client);
 
         // Every submission is a new intake
@@ -126,29 +126,35 @@ public class IntakeController {
         intake.setClient(client);
         intake.setStatus("Needs Review");
         intake.setOwnedDog(isYes(form.getOwnedDog()));
-        intake.setDailyCare(form.getDailyCare());
+        intake.setDailyCare(clean(form.getDailyCare()));
         intake.setParticipateTraining(isYes(form.getParticipateTraining()));
         intake.setCommitment(isYes(form.getCommitment()));
-        intake.setUnderstandingCommitment(form.getUnderstandingCommitment());
+        intake.setUnderstandingCommitment(clean(form.getUnderstandingCommitment()));
         intake.setHomeCommitment(isYes(form.getHomeCommitment()));
-        intake.setDogCare(form.getDogCare());
-        intake.setHouseholdSupport(form.getHouseholdSupport());
+        intake.setDogCare(clean(form.getDogCare()));
+        intake.setHouseholdSupport(clean(form.getHouseholdSupport()));
         intake.setRuleFollowing(isYes(form.getRuleFollowing()));
-        intake.setBiggestChallenge(form.getBiggestChallenge());
-        intake.setSuccessfulSupport(form.getSuccessfulSupport());
-        intake.setReceiveReady(form.getReceiveReady());
-        intake.setLiveWith(form.getLiveWith());
-        intake.setStableLiving(form.getStableLiving());
-        intake.setEmergencyName(form.getEmergencyName());
-        intake.setEmergencyPhone(form.getEmergencyPhone());
+        intake.setBiggestChallenge(clean(form.getBiggestChallenge()));
+        intake.setSuccessfulSupport(clean(form.getSuccessfulSupport()));
+        intake.setReceiveReady(clean(form.getReceiveReady()));
+        intake.setLiveWith(clean(form.getLiveWith()));
+        intake.setStableLiving(clean(form.getStableLiving()));
+        intake.setEmergencyName(clean(form.getEmergencyName()));
+        intake.setEmergencyPhone(clean(form.getEmergencyPhone()));
         intake.setHasTherapist(isYes(form.getHasTherapist()));
-        intake.setTherapistName(form.getTherapistName());
-        intake.setTherapistPhone(form.getTherapistPhone());
+        intake.setTherapistName(clean(form.getTherapistName()));
+        intake.setTherapistPhone(clean(form.getTherapistPhone()));
 
         Intake savedIntake = intakeRepository.save(intake);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedIntake);
     }
 
+    private String clean(String text) {
+        if (text == null) {
+            return null;
+        }
+        return text.trim();
+    }
 
     private Boolean isYes(String answer) {
         if (answer == null) {

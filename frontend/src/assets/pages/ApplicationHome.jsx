@@ -4,7 +4,7 @@ import ServiceDogReadiness from "../component/application/pages/ServiceDogReadin
 import SupportNetwork from "../component/application/pages/SupportNetwork.jsx";
 import TherapistInfo from "../component/application/pages/TherapistInfo.jsx";
 import FormUpdateError from "../component/application/form-structure/FormUpdateError.jsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import API_URL from "../../config/api.js";
 
@@ -94,6 +94,10 @@ const ApplicationHome = () => {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formUpdateError, setFormUpdateError] = useState("");
   const navigate = useNavigate();
+  useEffect(() => {
+    sessionStorage.setItem("applicationForm", JSON.stringify(formData));
+    sessionStorage.setItem("applicationStep", currentStep);
+  }, [formData, currentStep]);
 
   const isBlank = (value) => typeof value === "string" && value.trim() === "";
 

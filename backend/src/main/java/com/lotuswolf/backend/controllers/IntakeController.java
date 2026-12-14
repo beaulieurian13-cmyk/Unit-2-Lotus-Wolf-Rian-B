@@ -5,14 +5,18 @@ import com.lotuswolf.backend.dto.response.IntakeDetailDTO;
 import com.lotuswolf.backend.dto.response.IntakeSummaryDTO;
 import com.lotuswolf.backend.models.Client;
 import com.lotuswolf.backend.models.Intake;
+import com.lotuswolf.backend.models.TherapistLetter;
 import com.lotuswolf.backend.models.User;
 import com.lotuswolf.backend.repositories.ClientRepository;
 import com.lotuswolf.backend.repositories.IntakeRepository;
+import com.lotuswolf.backend.repositories.TherapistLetterRepository;
 import com.lotuswolf.backend.repositories.UserRepository;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,11 +28,13 @@ public class IntakeController {
     private final IntakeRepository intakeRepository;
     private final ClientRepository clientRepository;
     private final UserRepository userRepository;
+    private final TherapistLetterRepository letterRepository;
 
-    public IntakeController(IntakeRepository intakeRepository, ClientRepository clientRepository, UserRepository userRepository) {
+    public IntakeController(IntakeRepository intakeRepository, ClientRepository clientRepository, UserRepository userRepository, TherapistLetterRepository letterRepository) {
         this.intakeRepository = intakeRepository;
         this.clientRepository = clientRepository;
         this.userRepository = userRepository;
+        this.letterRepository = letterRepository;
     }
 
 
@@ -78,7 +84,6 @@ public class IntakeController {
     }
 
 
-
     // POST http://localhost:8080/api/intakes?clientId=1
     @PostMapping
     public ResponseEntity<Intake> createIntake(@RequestParam int clientId, @RequestBody Intake newIntake) {
@@ -107,7 +112,7 @@ public class IntakeController {
         user.setLastName(clean(form.getLastName()));
         user = userRepository.save(user);
 
-        // Reuse the client profile if one exists, otherwise create it
+
         Client client = clientRepository.findByUser(user).orElse(null);
         if (client == null) {
             client = new Client();
@@ -184,9 +189,15 @@ public class IntakeController {
 
     // DELETE http://localhost:8080/api/intakes/1
     @DeleteMapping("/{id}")
+    @Transactional
     public ResponseEntity<Void> deleteIntake(@PathVariable int id) {
         if (!intakeRepository.existsById(id)) {
             return ResponseEntity.notFound().build();
+        }
+        // Delete the letter first; the database won't delete an intake that still has one
+        TherapistLetter letter = letterRepository.findByIntakeId(id).orElse(null);
+        if (letter != null) {
+            letterRepository.delete(letter);
         }
         intakeRepository.deleteById(id);
         return ResponseEntity.noContent().build();

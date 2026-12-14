@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import API_URL from "../../../config/api.js";
+import { Link } from "react-router";
 
 const formatDate = (dateText) => {
   return new Date(dateText).toLocaleDateString();
@@ -12,6 +13,17 @@ const formatName = (firstName, lastName, preferredName) => {
   }
 
   return fullName;
+};
+
+const previewNotes = (notes) => {
+  if (!notes) {
+    return "----";
+  }
+
+  if (notes.length > 40) {
+    return notes.slice(0, 40) + "...";
+  }
+  return notes;
 };
 
 const ListApplications = () => {
@@ -38,16 +50,50 @@ const ListApplications = () => {
 
   return (
     <div>
-      List Applications Page
+      <h3>Applicant's Applications</h3>
+
       {isLoading && <p>Loading...</p>}
-      {!isLoading && (
-        <div>
-          {applications.length} applications
-          {errorMessage && <p>{errorMessage}</p>}
-        </div>
+      {errorMessage && <p>{errorMessage}</p>}
+
+      {!isLoading && !errorMessage && applications.length === 0 && (
+        <p>No applications yet.</p>
+      )}
+
+      {!isLoading && applications.length > 0 && (
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {applications.map((application) => (
+              <tr key={application.id}>
+                <td>
+                  {formatName(
+                    application.firstName,
+                    application.lastName,
+                    application.preferredName,
+                  )}
+                </td>
+                <td>{formatDate(application.submittedAt)}</td>
+                <td>{application.status}</td>
+                <td title={application.adminNotes}>
+                  {previewNotes(application.adminNotes)}
+                </td>
+                <td>
+                  <Link to={`/admin/applications/${application.id}`}>View</Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </div>
   );
 };
-
 export default ListApplications;

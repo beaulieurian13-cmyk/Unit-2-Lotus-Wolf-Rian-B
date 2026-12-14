@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import API_URL from "../../../config/api.js";
 import { Link } from "react-router";
+import STATUSES from "../Statuses.js";
 
 const formatDate = (dateText) => {
   return new Date(dateText).toLocaleDateString();
@@ -30,6 +31,7 @@ const ListApplications = () => {
   const [applications, setApplications] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedStatus, setSelectedStatus] = useState("All");
   useEffect(() => {
     const receiveApplications = async () => {
       try {
@@ -48,18 +50,35 @@ const ListApplications = () => {
     receiveApplications();
   }, []);
 
+  let shownApplications = applications;
+  if (selectedStatus !== "All") {
+    shownApplications = applications.filter(
+      (application) => application.status === selectedStatus,
+    );
+  }
   return (
     <div>
       <h3>Applicant's Applications</h3>
-
+      <label htmlFor="statusFilter">Show: </label>
+      <select
+        id="statusFilter"
+        value={selectedStatus}
+        onChange={(event) => setSelectedStatus(event.target.value)}
+      >
+        {["All", ...STATUSES].map((status) => (
+          <option key={status} value={status}>
+            {status}
+          </option>
+        ))}
+      </select>
       {isLoading && <p>Loading...</p>}
       {errorMessage && <p>{errorMessage}</p>}
 
-      {!isLoading && !errorMessage && applications.length === 0 && (
-        <p>No applications yet.</p>
+      {!isLoading && !errorMessage && shownApplications.length === 0 && (
+        <p>No applications with this status.</p>
       )}
 
-      {!isLoading && applications.length > 0 && (
+      {!isLoading && shownApplications.length > 0 && (
         <table>
           <thead>
             <tr>
@@ -71,7 +90,7 @@ const ListApplications = () => {
             </tr>
           </thead>
           <tbody>
-            {applications.map((application) => (
+            {shownApplications.map((application) => (
               <tr key={application.id}>
                 <td>
                   {formatName(

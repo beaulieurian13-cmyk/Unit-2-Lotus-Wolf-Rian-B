@@ -51,7 +51,7 @@ function App() {
           <Route path="/application" element={<ApplicationHome />} />
           <Route path="/admin" element={<AdminHome />}>
             <Route path="applications" element={<ListApplications />} />
-            <Route path="review" element={<Review />} />
+            <Route path="applications/:id" element={<Review />} />
           </Route>
 
           <Route path="/application/thank-you" element={<ThankYou />} />

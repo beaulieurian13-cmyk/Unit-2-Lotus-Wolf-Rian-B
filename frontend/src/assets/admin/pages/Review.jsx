@@ -1,7 +1,11 @@
+import { useParams } from "react-router";
+
 const Review = () => {
+  const { id } = useParams();
+
   return (
-    <div>
-      <h1>Review Page</h1>
+    <div className="review-page">
+      <h3>Reviewing application #{id}</h3>
     </div>
   );
 };

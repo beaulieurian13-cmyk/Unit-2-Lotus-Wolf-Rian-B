@@ -4,7 +4,7 @@ import AdminNavMenu from "../admin/styling/AdminNavMenu.jsx";
 const AdminHome = () => {
   return (
     <div>
-      <h1>Admin Home Page</h1>
+      <h2>Admin Home Page</h2>
       <AdminNavMenu />
       <Outlet />
     </div>

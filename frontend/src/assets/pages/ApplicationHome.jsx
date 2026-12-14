@@ -80,8 +80,15 @@ const stepFields = {
 };
 
 const ApplicationHome = () => {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [formData, setFormData] = useState({ ...blankFormData });
+  const [currentStep, setCurrentStep] = useState(() => {
+    const savedStep = sessionStorage.getItem("applicationStep");
+    return savedStep ? Number(savedStep) : 0;
+  });
+
+  const [formData, setFormData] = useState(() => {
+    const savedForm = sessionStorage.getItem("applicationForm");
+    return savedForm ? JSON.parse(savedForm) : { ...blankFormData };
+  });
   const [fileUpload, setFileUpload] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -202,6 +209,25 @@ const ApplicationHome = () => {
 
       if (!response.ok) {
         throw new Error(`Server responded with ${response.status}`);
+      }
+      const savedIntake = await response.json();
+
+      // Files can't go in JSON, so the letter goes in a second request as form data
+      const letterData = new FormData();
+      letterData.append("file", fileUpload);
+
+      const letterResponse = await fetch(
+        `${API_URL}/intakes/${savedIntake.id}/letter`,
+        {
+          method: "POST",
+          body: letterData,
+        },
+      );
+
+      if (!letterResponse.ok) {
+        throw new Error(
+          `Letter upload responded with ${letterResponse.status}`,
+        );
       }
       navigate("/application/thank-you");
     } catch {

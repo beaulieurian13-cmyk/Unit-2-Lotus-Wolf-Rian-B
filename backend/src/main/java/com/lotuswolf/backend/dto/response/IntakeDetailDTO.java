@@ -13,6 +13,9 @@ public class IntakeDetailDTO {
     private String city;
     private String state;
     private String zipCode;
+    private boolean hasLetter;
+
+
 
     public IntakeDetailDTO() {}
 
@@ -94,5 +97,13 @@ public class IntakeDetailDTO {
 
     public void setZipCode(String zipCode) {
         this.zipCode = zipCode;
+    }
+
+    public boolean isHasLetter() {
+        return hasLetter;
+    }
+
+    public void setHasLetter(boolean hasLetter) {
+        this.hasLetter = hasLetter;
     }
 }

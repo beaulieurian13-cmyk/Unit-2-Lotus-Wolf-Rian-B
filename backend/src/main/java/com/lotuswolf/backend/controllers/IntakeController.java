@@ -80,6 +80,7 @@ public class IntakeController {
         detail.setCity(client.getCity());
         detail.setState(client.getState());
         detail.setZipCode(client.getZipCode());
+        detail.setHasLetter(letterRepository.existsByIntakeId(id));
         return ResponseEntity.ok(detail);
     }
 

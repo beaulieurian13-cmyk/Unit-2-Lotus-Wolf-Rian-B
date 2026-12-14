@@ -246,6 +246,20 @@ const Review = () => {
         <p>
           <strong>Phone:</strong> {showText(intake.therapistPhone)}
         </p>
+        <p>
+          <strong>Letter:</strong>{" "}
+          {details.hasLetter ? (
+            <a
+              href={`${API_URL}/intakes/${id}/letter`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View PDF
+            </a>
+          ) : (
+            "Not uploaded"
+          )}
+        </p>
       </section>
       <FormUpdateError
         message={popupMessage}

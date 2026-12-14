@@ -94,6 +94,7 @@ const ApplicationHome = () => {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formUpdateError, setFormUpdateError] = useState("");
   const navigate = useNavigate();
+
   useEffect(() => {
     sessionStorage.setItem("applicationForm", JSON.stringify(formData));
     sessionStorage.setItem("applicationStep", currentStep);
@@ -233,6 +234,8 @@ const ApplicationHome = () => {
           `Letter upload responded with ${letterResponse.status}`,
         );
       }
+      sessionStorage.removeItem("applicationForm");
+      sessionStorage.removeItem("applicationStep");
       navigate("/application/thank-you");
     } catch {
       setFormUpdateError(

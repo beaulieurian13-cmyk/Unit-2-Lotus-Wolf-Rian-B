@@ -12,7 +12,8 @@
   --orange-card: var(--orange);
   --orange-button: var(--orange);
   --orange-hover: var(--orange);
-  --color-error: #2a5bc0;
+  --color-error: #24407a;   /* navy: error messages */
+  --blue-dark: #2a4d9c;     /* blue: text on purple panels */
 }
 
 #root {
@@ -62,7 +63,8 @@ h4 {
   padding: 0;
 }
 
-h1 {
+h1,
+h2 {
   font-family: "Cinzel", serif;
   font-size: 45px;
   color: var(--orange-button);
@@ -75,7 +77,6 @@ h1 {
 
 h2 {
   font-size: 30px;
-  color: var(--purple-dark);
 }
 
 h3 {

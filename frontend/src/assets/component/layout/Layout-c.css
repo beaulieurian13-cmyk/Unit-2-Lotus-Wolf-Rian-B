@@ -62,7 +62,8 @@ footer {
 /* ===== Footer ===== */
 .Footer {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: repeat(4, auto); /* Contact | tagline | logo | Need Support */
+  justify-content: space-between; /* same gap between each part */
   gap: 32px;
   align-items: center;
   max-width: 1200px;
@@ -77,7 +78,7 @@ footer {
 
 .Footer h2 {
   font-size: 24px;
-  color: #ffffff;
+  color: var(--orange-button);
   text-align: left;
   margin-bottom: 8px;
 }
@@ -93,6 +94,8 @@ footer {
 }
 
 .footer-crisis {
+  grid-column: 4; /* right column */
+  justify-self: end;
   border-left: 3px solid var(--orange);
   padding-left: 24px;
 }
@@ -104,6 +107,30 @@ footer {
 
 .crisis-number a {
   color: var(--orange-button);
+}
+
+.footer-tagline {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center; /* middle of the space between Contact and the logo */
+}
+
+.footer-tagline p {
+  font-family: "Cinzel", serif;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--orange-button);
+  -webkit-text-stroke: 0.75px #ffffff;
+  paint-order: stroke fill;
+  margin: 0;
+}
+
+.footer-logo {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
 }
 
 .footer-logo img {
@@ -131,12 +158,12 @@ footer {
   .header-branding img {
     top: 50%;
     transform: translateY(-50%);
-    right: 30px;
+    right: 150px; /* about 4 cm in from the edge */
   }
 
   .nav-menu {
     position: absolute;
-    left: 20px;
+    left: 75px; /* about 2 cm in from the edge */
     top: 50%;
     transform: translateY(-50%);
     flex-direction: column;
@@ -152,6 +179,14 @@ footer {
 
   .nav-menu li:nth-child(3) {
     margin-left: 80px;
+  }
+
+  /* Footer: use the full width so Contact and Need Support sit far from the logo,
+     with about 1 inch of space from each edge */
+  .Footer {
+    max-width: none;
+    padding-left: 96px;
+    padding-right: 96px;
   }
 
   .link {
@@ -196,10 +231,26 @@ footer {
     text-align: center;
   }
 
+  .footer-crisis,
+  .footer-tagline,
+  .footer-logo {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .footer-crisis {
+    justify-self: stretch;
     border-left: none;
     border-top: 3px solid var(--orange);
     padding: 16px 0 0;
+  }
+
+  .footer-tagline {
+    justify-self: center;
+  }
+
+  .footer-tagline p {
+    text-align: center;
   }
 
   .footer-logo {

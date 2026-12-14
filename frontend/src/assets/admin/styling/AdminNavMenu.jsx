@@ -5,11 +5,6 @@ const AdminNavMenu = () => {
     <nav>
       <ul className="nav-menu">
         <li>
-          <NavLink className="link" to="/admin/review">
-            Review
-          </NavLink>
-        </li>
-        <li>
           <NavLink className="link" to="/admin/applications">
             Applicants
           </NavLink>

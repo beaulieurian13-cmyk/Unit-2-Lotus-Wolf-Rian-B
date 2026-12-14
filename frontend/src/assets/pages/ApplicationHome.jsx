@@ -153,6 +153,10 @@ const ApplicationHome = () => {
         }
       }
     });
+    // The program requires over a year of consistent therapy
+    if (step === 3 && formData.hasTherapist === "No") {
+      errors.hasTherapist = "Please answer Yes to continue.";
+    }
 
     if (step === 3 && !fileUpload) {
       errors.therapistLetter =

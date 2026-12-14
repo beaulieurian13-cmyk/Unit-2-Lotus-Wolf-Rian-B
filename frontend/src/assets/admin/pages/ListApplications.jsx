@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import API_URL from "../../../config/api.js";
 import { Link } from "react-router";
-import STATUSES from "../Statuses.js";
+import STATUSES from "../statuses.js";
+import Select from "../../component/application/form-structure/type/Select.jsx";
 
 const formatDate = (dateText) => {
   return new Date(dateText).toLocaleDateString();
@@ -59,18 +60,13 @@ const ListApplications = () => {
   return (
     <div>
       <h3>Applicant's Applications</h3>
-      <label htmlFor="statusFilter">Show: </label>
-      <select
+      <Select
         id="statusFilter"
+        label="Show:"
         value={selectedStatus}
-        onChange={(event) => setSelectedStatus(event.target.value)}
-      >
-        {["All", ...STATUSES].map((status) => (
-          <option key={status} value={status}>
-            {status}
-          </option>
-        ))}
-      </select>
+        options={["All", ...STATUSES]}
+        handleChange={(event) => setSelectedStatus(event.target.value)}
+      />
       {isLoading && <p>Loading...</p>}
       {errorMessage && <p>{errorMessage}</p>}
 

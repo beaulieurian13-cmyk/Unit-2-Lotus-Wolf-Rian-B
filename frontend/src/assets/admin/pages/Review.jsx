@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link, useNavigate } from "react-router";
 import API_URL from "../../../config/api.js";
+import STATUSES from "../statuses.js";
+import Select from "../../component/application/form-structure/type/Select.jsx";
+import Button from "../../component/application/form-structure/FormButton.jsx";
+import FormUpdateError from "../../component/application/form-structure/FormUpdateError.jsx";
 
 const yesNo = (answer) => {
   if (answer === true) return "Yes";
@@ -15,10 +19,15 @@ const showText = (text) => {
 
 const Review = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [details, setDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [status, setStatus] = useState("");
+  const [adminNotes, setAdminNotes] = useState("");
+  const [popupMessage, setPopupMessage] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     const receiveDetails = async () => {
@@ -29,6 +38,8 @@ const Review = () => {
         }
         const data = await response.json();
         setDetails(data);
+        setStatus(data.intake.status || "Needs Review");
+        setAdminNotes(data.intake.adminNotes || "");
       } catch {
         setErrorMessage(
           "Couldn't load this application. It may have been deleted.",
@@ -39,6 +50,37 @@ const Review = () => {
     };
     receiveDetails();
   }, [id]);
+
+  const handleSave = async () => {
+    try {
+      const response = await fetch(`${API_URL}/intakes/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, adminNotes }),
+      });
+      if (!response.ok) {
+        throw new Error(`Status ${response.status}`);
+      }
+      setPopupMessage("Changes saved.");
+    } catch {
+      setPopupMessage("Couldn't save your changes. Please try again.");
+    }
+  };
+
+  const handleDelete = async () => {
+    try {
+      const response = await fetch(`${API_URL}/intakes/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        throw new Error(`Status ${response.status}`);
+      }
+      navigate("/admin/applications");
+    } catch {
+      setConfirmDelete(false);
+      setPopupMessage("Couldn't delete this application. Please try again.");
+    }
+  };
 
   if (isLoading) {
     return <p>Loading...</p>;
@@ -64,7 +106,59 @@ const Review = () => {
         {details.preferredName && ` (${details.preferredName})`}
       </h3>
       <p>Submitted {new Date(intake.submittedAt).toLocaleDateString()}</p>
-      <p>Status: {intake.status}</p>
+      <section className="review-section">
+        <h4>Review</h4>
+        <Select
+          id="status"
+          label="Status"
+          value={status}
+          options={STATUSES}
+          handleChange={(event) => setStatus(event.target.value)}
+        />
+
+        <label htmlFor="adminNotes">Notes</label>
+        <textarea
+          id="adminNotes"
+          value={adminNotes}
+          maxLength={1000}
+          onChange={(event) => setAdminNotes(event.target.value)}
+        />
+
+        <div className="button-container">
+          <Button
+            id="save"
+            type="button"
+            label="Save Changes"
+            handleClick={handleSave}
+          />
+          {!confirmDelete && (
+            <Button
+              id="delete"
+              type="button"
+              label="Delete Application"
+              handleClick={() => setConfirmDelete(true)}
+            />
+          )}
+        </div>
+
+        {confirmDelete && (
+          <div className="delete-confirm">
+            <p>Delete this application permanently? This can't be undone.</p>
+            <Button
+              id="confirm-delete"
+              type="button"
+              label="Yes, Delete"
+              handleClick={handleDelete}
+            />
+            <Button
+              id="cancel-delete"
+              type="button"
+              label="Cancel"
+              handleClick={() => setConfirmDelete(false)}
+            />
+          </div>
+        )}
+      </section>
       <section className="review-section">
         <h4>Contact</h4>
         <p>
@@ -153,6 +247,10 @@ const Review = () => {
           <strong>Phone:</strong> {showText(intake.therapistPhone)}
         </p>
       </section>
+      <FormUpdateError
+        message={popupMessage}
+        onClose={() => setPopupMessage("")}
+      />
     </div>
   );
 };

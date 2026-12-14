@@ -1,0 +1,157 @@
+/* ===== About page ===== */
+main:has(.about-page) {
+  background-color: transparent; /* each section has its own box instead */
+}
+
+.about-page {
+  padding: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-page h2 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.about-box {
+  background-color: var(--purple-panel);
+  border-radius: 14px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 6px 18px rgba(42, 20, 84, 0.15);
+}
+
+.about-box h2 {
+  margin-bottom: 20px;
+}
+
+/* ===== My Story ===== */
+.story-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.founder-photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 6px solid var(--orange);
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(42, 20, 84, 0.25);
+}
+
+.story-text p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 70ch;
+  margin-bottom: 20px;
+}
+
+/* ===== Core values ===== */
+.core-values {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.core-values li {
+  background-color: var(--orange-card);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.core-values h3 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+/* ===== Questions ===== */
+.question-section {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.question-section h2 {
+  flex-basis: 100%;
+}
+
+.question-section .form-field > label {
+  color: var(--text-dark); /* form labels are white for the orange cards */
+}
+
+.question-input-side,
+.question-list-side {
+  flex: 1;
+  min-width: 250px;
+}
+
+.question-list-side ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.question-list-side li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--orange-card);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* ===== Media queries ===== */
+
+/* Tablets: 2 values across */
+@media (max-width: 900px) {
+  .core-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small tablets and phones: photo above the story */
+@media (max-width: 800px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+  }
+
+  .founder-photo {
+    width: 200px;
+    height: 200px;
+  }
+
+  .story-text p {
+    font-size: 17px;
+  }
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  .about-page {
+    padding: 0;
+  }
+
+  .about-box {
+    padding: 20px 16px;
+  }
+
+  .question-section {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .core-values {
+    grid-template-columns: 1fr;
+  }
+}

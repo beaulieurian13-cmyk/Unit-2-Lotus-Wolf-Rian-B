@@ -274,12 +274,12 @@ const Review = () => {
 
       </section>
       <section className="review-section review-delete">
-        <h4>Delete</h4>
+        <h4>Remove Application</h4>
         {!confirmDelete && (
           <Button
             id="delete"
             type="button"
-            label="Delete Application"
+            label="Delete"
             handleClick={() => setConfirmDelete(true)}
           />
         )}

@@ -275,6 +275,16 @@ td a {
 }
 
 /* ===== Admin menu ===== */
+.admin-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logout-button {
+  background-color: var(--orange-button);
+}
+
 .admin-nav .nav-menu {
   justify-content: space-between;
   align-items: center;

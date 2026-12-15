@@ -9,6 +9,7 @@ import Footer from "./assets/component/layout/Footer-c.jsx";
 import HomePage from "./assets/public-pages/Home.jsx";
 import AboutPage from "./assets/public-pages/About.jsx";
 import ApplicationHome from "./assets/public-pages/ApplicationHome.jsx";
+import Login from "./assets/public-pages/Login.jsx";
 import { Routes, Route } from "react-router";
 import "./index.css";
 import ThankYou from "./assets/component/application/pages/ThankYou.jsx";
@@ -50,6 +51,7 @@ function App() {
             }
           />
           <Route path="/application" element={<ApplicationHome />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/admin" element={<AdminHome />}>
             <Route index element={<Dashboard />} />
             <Route path="applications" element={<ListApplications />} />

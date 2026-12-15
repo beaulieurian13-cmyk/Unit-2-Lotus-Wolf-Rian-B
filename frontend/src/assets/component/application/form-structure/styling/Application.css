@@ -280,6 +280,11 @@ button:hover {
   gap: 1rem;
   margin-top: 1.5rem;
 }
+/* ===== Login ===== */
+.login-page {
+  max-width: 600px;
+}
+
 /* ===== Media queries ===== */
 
 /* Phones: one column */

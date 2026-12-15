@@ -99,8 +99,6 @@ const Review = () => {
 
   return (
     <div className="review-page">
-      <Link to="/admin/applications">← Back to applications</Link>
-
       <h3>
         {details.firstName} {details.lastName}
         {details.preferredName && ` (${details.preferredName})`}

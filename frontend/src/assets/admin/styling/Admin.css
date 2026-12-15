@@ -1,8 +1,36 @@
 /* ===== Admin pages (list and review) ===== */
 
 /* Page heading */
+.admin-home {
+  position: relative; /* the menu row is placed inside this */
+}
+
+/* Banner across the top of the admin pages */
 .admin-home > h2 {
   font-size: 40px;
+  min-height: 170px; /* room for the 140px logo plus space around it */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--purple-dark);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+/* Tablets and up: logo in the top-left corner, Applicants in the
+   top-right corner, on the same row as the heading */
+@media (min-width: 701px) {
+  .admin-nav {
+    position: absolute;
+    top: 15px; /* (170px banner - 140px logo) / 2 */
+    left: 24px;
+    right: 24px;
+  }
+
+  .admin-nav .nav-menu {
+    padding: 0;
+  }
 }
 
 /* Status dropdowns: small, not full width */
@@ -152,8 +180,38 @@ td a {
 }
 
 /* ===== Admin side menu ===== */
-/* Phones: the table scrolls sideways instead of squishing */
+/* ===== Admin menu: on the right side of the page ===== */
+.admin-nav .nav-menu {
+  justify-content: space-between; /* logo on the left, Applicants on the right */
+  align-items: center;
+}
+
+.admin-home-link img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain; /* keeps the circle round, never stretched */
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Phones: smaller logo, and the table scrolls sideways instead of squishing */
 @media (max-width: 700px) {
+  .admin-home > h2 {
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .admin-home-link img {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* Under the banner the menu is on the light panel, so use dark text */
+  .admin-nav .link {
+    color: var(--purple-dark);
+  }
+
   table {
     display: block;
     overflow-x: auto;
@@ -167,7 +225,7 @@ td a {
     position: static;
     transform: none;
     flex-direction: row;
-    padding: 12px 0;
+    padding: 0;
   }
 
   .admin-nav .nav-menu li:nth-child(2),

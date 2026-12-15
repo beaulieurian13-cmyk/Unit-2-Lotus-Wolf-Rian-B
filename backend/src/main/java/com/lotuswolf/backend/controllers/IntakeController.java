@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/intakes")
@@ -101,7 +102,7 @@ public class IntakeController {
     // POST http://localhost:8080/api/intakes/submit
     @PostMapping("/submit")
     @Transactional
-    public ResponseEntity<Intake> submitApplication(@RequestBody IntakeSubmissionDTO form) {
+    public ResponseEntity<Intake> submitApplication(@Valid @RequestBody IntakeSubmissionDTO form) {
         // The program requires consistent therapy; reject "No" even if the form check is skipped
         Boolean hasTherapist = isYes(form.getHasTherapist());
         if (hasTherapist == null || !hasTherapist) {

@@ -37,7 +37,7 @@
   padding: 6px 10px;
   border: 2px solid var(--purple-dark);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--table-blue);
   color: var(--text-dark);
   font: inherit;
 }

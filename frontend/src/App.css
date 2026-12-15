@@ -22,10 +22,6 @@
   flex-direction: column;
 }
 
-.main {
-  flex: 1;
-}
-
 * {
   box-sizing: border-box;
 }

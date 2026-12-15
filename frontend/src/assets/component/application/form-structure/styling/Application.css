@@ -285,6 +285,24 @@ button:hover {
   max-width: 600px;
 }
 
+.input-with-icon {
+  position: relative;
+}
+
+.show-password {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  background: none;
+  color: var(--purple-dark);
+}
+
+.show-password:hover {
+  background: none;
+  color: var(--purple);
+}
+
 /* ===== Media queries ===== */
 
 /* Phones: one column */

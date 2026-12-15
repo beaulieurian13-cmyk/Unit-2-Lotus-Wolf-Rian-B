@@ -26,7 +26,7 @@ public class ClientController {
     // GET http://localhost:8080/api/clients
     @GetMapping
     public ResponseEntity<List<Client>> getAllClients() {
-        return ResponseEntity.ok(clientRepository.findAll()); // 200
+        return ResponseEntity.ok(clientRepository.findAll());
     }
 
 
@@ -35,9 +35,9 @@ public class ClientController {
     public ResponseEntity<Client> getClientById(@PathVariable int id) {
         Client client = clientRepository.findById(id).orElse(null);
         if (client == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(client); // 200
+        return ResponseEntity.ok(client);
     }
 
 
@@ -46,10 +46,10 @@ public class ClientController {
     public ResponseEntity<Client> createClient(@RequestParam int userId, @RequestBody Client newClient) {
         User user = userRepository.findById(userId).orElse(null);
         if (user == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
         newClient.setUser(user);
         Client savedClient = clientRepository.save(newClient);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedClient); // 201
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedClient);
     }
 }

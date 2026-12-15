@@ -11,16 +11,14 @@ import com.lotuswolf.backend.repositories.ClientRepository;
 import com.lotuswolf.backend.repositories.IntakeRepository;
 import com.lotuswolf.backend.repositories.TherapistLetterRepository;
 import com.lotuswolf.backend.repositories.UserRepository;
-
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
-
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/intakes")

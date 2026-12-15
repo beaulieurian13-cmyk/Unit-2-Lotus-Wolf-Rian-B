@@ -25,7 +25,7 @@ const AdminNavMenu = () => {
         </li>
         <li className="admin-links">
           <NavLink className="link" to="/admin/applications">
-            Applicants
+            Applications
           </NavLink>
           <Button
             id="logout"

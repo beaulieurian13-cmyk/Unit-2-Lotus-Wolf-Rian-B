@@ -1,46 +1,77 @@
 package com.lotuswolf.backend.dto.request;
 
+import jakarta.validation.constraints.*;
+
 
 public class IntakeSubmissionDTO {
 
     // Applicant info (saved to User and Client)
+    @NotBlank @Size(max = 40)
     private String firstName;
+    @NotBlank @Size(max = 40)
     private String lastName;
+    @Size(max = 40)
     private String preferredName;
+    @NotBlank @Pattern(regexp = PHONE)
     private String phone;
+    @NotBlank @Email @Size(max = 100)
     private String email;
+    @NotBlank @Size(max = 100)
     private String address;
+    @NotBlank @Size(max = 50)
     private String city;
+    @NotBlank @Pattern(regexp = "^\\s*[A-Za-z]{2}\\s*$")
     private String state;
+    @NotBlank @Pattern(regexp = "^\\s*\\d{5}\\s*$")
     private String zipCode;
 
     // Service dog readiness (Yes/No answers arrive as "Yes" or "No")
+    @NotBlank
     private String ownedDog;
+    @NotBlank @Size(max = 50)
     private String dailyCare;
+    @NotBlank
     private String participateTraining;
+    @NotBlank
     private String commitment;
+    @NotBlank @Size(max = 50)
     private String understandingCommitment;
+    @NotBlank
     private String homeCommitment;
+    @NotBlank @Size(max = 50)
     private String dogCare;
+    @NotBlank @Size(max = 50)
     private String householdSupport;
+    @NotBlank
     private String ruleFollowing;
 
     // Short answers
+    @NotBlank @Size(max = 500)
     private String biggestChallenge;
+    @NotBlank @Size(max = 500)
     private String successfulSupport;
+    @NotBlank @Size(max = 500)
     private String receiveReady;
 
     // Support network
+    @NotBlank @Size(max = 50)
     private String liveWith;
+    @NotBlank @Size(max = 50)
     private String stableLiving;
+    @NotBlank @Size(max = 80)
     private String emergencyName;
+    @NotBlank @Pattern(regexp = PHONE)
     private String emergencyPhone;
 
     // Therapist
+    @NotBlank
     private String hasTherapist;
+    @NotBlank @Size(max = 80)
     private String therapistName;
+    @NotBlank @Pattern(regexp = PHONE)
     private String therapistPhone;
 
+    private static final String PHONE = "^\\s*\\d{3}-?\\d{3}-?\\d{4}\\s*$";
     public IntakeSubmissionDTO() {
     }
 

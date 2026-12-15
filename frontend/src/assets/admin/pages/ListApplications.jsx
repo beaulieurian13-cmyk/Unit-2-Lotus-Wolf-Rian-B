@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import API_URL from "../../../config/api.js";
+import AuthContext from "../../../context/AuthContext.js";
 import STATUSES from "../statuses.js";
 import Select from "../../component/application/form-structure/type/Select.jsx";
 import ApplicationTable from "../components/ApplicationTable.jsx";
@@ -8,11 +9,18 @@ const ListApplications = () => {
   const [applications, setApplications] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const { auth, logout } = useContext(AuthContext);
   const [selectedStatus, setSelectedStatus] = useState("All");
   useEffect(() => {
     const receiveApplications = async () => {
       try {
-        const response = await fetch(`${API_URL}/intakes`);
+        const response = await fetch(`${API_URL}/intakes`, {
+          headers: { Authorization: `Bearer ${auth.token}` },
+        });
+        if (response.status === 401 || response.status === 403) {
+          logout();
+          return;
+        }
         if (!response.ok) {
           throw new Error(`Status ${response.status}`);
         }
@@ -25,7 +33,7 @@ const ListApplications = () => {
       }
     };
     receiveApplications();
-  }, []);
+  }, [auth.token, logout]);
 
   let shownApplications = applications;
   if (selectedStatus !== "All") {

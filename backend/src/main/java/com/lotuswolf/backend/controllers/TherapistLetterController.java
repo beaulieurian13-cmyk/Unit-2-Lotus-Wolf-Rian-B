@@ -31,10 +31,10 @@ public class TherapistLetterController {
                                                @RequestParam("file") MultipartFile file) throws IOException {
         Intake intake = intakeRepository.findById(intakeId).orElse(null);
         if (intake == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
         if (file.isEmpty() || !"application/pdf".equals(file.getContentType())) {
-            return ResponseEntity.badRequest().body("Please upload a PDF file."); // 400
+            return ResponseEntity.badRequest().body("Please upload a PDF file.");
         }
 
         // Replace the letter if this intake already has one
@@ -48,7 +48,7 @@ public class TherapistLetterController {
         letter.setData(file.getBytes());
         letterRepository.save(letter);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body("Letter uploaded."); // 201
+        return ResponseEntity.status(HttpStatus.CREATED).body("Letter uploaded.");
     }
 
     // GET http://localhost:8080/api/intakes/1/letter  (opens the PDF in the browser)
@@ -56,7 +56,7 @@ public class TherapistLetterController {
     public ResponseEntity<byte[]> getLetter(@PathVariable int intakeId) {
         TherapistLetter letter = letterRepository.findByIntakeId(intakeId).orElse(null);
         if (letter == null) {
-            return ResponseEntity.notFound().build(); // 404
+            return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)

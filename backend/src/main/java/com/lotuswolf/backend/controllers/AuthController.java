@@ -9,7 +9,10 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -32,9 +35,9 @@ public class AuthController {
         if (user == null
                 || !"ADMIN".equals(user.getRole())
                 || !passwordEncoder.matches(login.getPassword(), user.getPasswordHash())) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build(); // 401
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         String token = jwtTokenUtil.generateToken(user.getEmail());
-        return ResponseEntity.ok(new LoginResponseDTO(token, user.getEmail(), user.getFirstName())); // 200
+        return ResponseEntity.ok(new LoginResponseDTO(token, user.getEmail(), user.getFirstName()));
     }
 }

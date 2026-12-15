@@ -113,6 +113,39 @@ td a {
   color: var(--text-dark); /* white is hard to read on yellow */
 }
 
+/* ===== Dashboard ===== */
+.count-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+
+.count-card {
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.count-card p {
+  margin: 0;
+}
+
+.count-number {
+  font-size: 40px;
+}
+
+.count-card.needs-review { background-color: var(--status-needs-review); }
+.count-card.under-review { background-color: var(--status-under-review); }
+.count-card.approved { background-color: var(--status-approved); }
+.count-card.denied {
+  background-color: var(--status-denied);
+  color: var(--text-dark);
+}
+
 /* ===== Review page: each section in an orange card ===== */
 .review-page {
   max-width: 1400px; /* wider, so three columns have room */

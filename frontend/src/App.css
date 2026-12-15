@@ -14,6 +14,16 @@
   --orange-hover: var(--orange);
   --color-error: #24407a;   /* navy: error messages */
   --blue-dark: #2a4d9c;     /* blue: text on purple panels */
+
+  /* Application status colors (admin list) */
+  --status-needs-review: var(--orange); /* burnt orange */
+  --status-under-review: #1a3d8f;       /* dark blue */
+  --status-approved: var(--purple);     /* purple */
+  --status-denied: #f2c230;             /* golden yellow */
+
+  /* Admin table */
+  --table-blue: #e3edfb;       /* light blue rows */
+  --table-blue-hover: #c9dbf5; /* row under the mouse */
 }
 
 #root {

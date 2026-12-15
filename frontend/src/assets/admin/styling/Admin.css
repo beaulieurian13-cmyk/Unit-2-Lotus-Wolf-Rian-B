@@ -51,7 +51,7 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #ffffff;
+  background: var(--table-blue);
   border-radius: 12px;
   overflow: hidden; /* keeps the rounded corners */
   margin-top: 16px;
@@ -66,11 +66,11 @@ th {
 
 td {
   padding: 10px 16px;
-  border-bottom: 1px solid var(--purple-light);
+  border-bottom: 1px solid var(--table-blue-hover);
 }
 
 tbody tr:hover {
-  background-color: var(--purple-light);
+  background-color: var(--table-blue-hover);
 }
 
 td a {
@@ -93,6 +93,24 @@ td a {
 .review-page > h3 + p {
   text-align: center;
   margin: 0 0 24px;
+}
+
+/* Status pills in the table, one color per status */
+.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px; /* pill shape */
+  color: #ffffff;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status.needs-review { background-color: var(--status-needs-review); }
+.status.under-review { background-color: var(--status-under-review); }
+.status.approved { background-color: var(--status-approved); }
+.status.denied {
+  background-color: var(--status-denied);
+  color: var(--text-dark); /* white is hard to read on yellow */
 }
 
 /* ===== Review page: each section in an orange card ===== */

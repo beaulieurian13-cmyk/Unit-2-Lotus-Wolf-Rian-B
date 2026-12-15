@@ -3,19 +3,7 @@ import API_URL from "../../../config/api.js";
 import { Link } from "react-router";
 import STATUSES from "../statuses.js";
 import Select from "../../component/application/form-structure/type/Select.jsx";
-
-const formatDate = (dateText) => {
-  return new Date(dateText).toLocaleDateString();
-};
-
-const formatName = (firstName, lastName, preferredName) => {
-  let fullName = firstName + " " + lastName;
-  if (preferredName && preferredName.trim() !== firstName.trim()) {
-    fullName = fullName + " (" + preferredName + ")";
-  }
-
-  return fullName;
-};
+import { formatDate, formatName, statusClass } from "../formatters.js";
 
 const previewNotes = (notes) => {
   if (!notes) {
@@ -98,7 +86,7 @@ const ListApplications = () => {
                 <td>{formatDate(application.submittedAt)}</td>
                 <td>
                   <span
-                    className={`status ${application.status.toLowerCase().replace(" ", "-")}`}
+                    className={`status ${statusClass(application.status)}`}
                   >
                     {application.status}
                   </span>

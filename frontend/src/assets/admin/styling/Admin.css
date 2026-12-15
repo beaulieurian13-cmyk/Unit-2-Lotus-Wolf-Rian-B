@@ -1,14 +1,12 @@
-/* ===== Admin pages (list and review) ===== */
+/* ===== Admin pages ===== */
 
-/* Page heading */
 .admin-home {
-  position: relative; /* the menu row is placed inside this */
+  position: relative;
 }
 
-/* Banner across the top of the admin pages */
 .admin-home > h2 {
   font-size: 40px;
-  min-height: 170px; /* room for the 140px logo plus space around it */
+  min-height: 170px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,12 +16,10 @@
   margin-bottom: 24px;
 }
 
-/* Tablets and up: logo in the top-left corner, Applicants in the
-   top-right corner, on the same row as the heading */
 @media (min-width: 701px) {
   .admin-nav {
     position: absolute;
-    top: 15px; /* (170px banner - 140px logo) / 2 */
+    top: 15px;
     left: 24px;
     right: 24px;
   }
@@ -33,7 +29,6 @@
   }
 }
 
-/* Status dropdowns: small, not full width */
 #statusFilter,
 #status {
   align-self: flex-start;
@@ -53,7 +48,7 @@ table {
   border-collapse: collapse;
   background: var(--table-blue);
   border-radius: 12px;
-  overflow: hidden; /* keeps the rounded corners */
+  overflow: hidden;
   margin-top: 16px;
 }
 
@@ -78,7 +73,6 @@ td a {
   font-weight: bold;
 }
 
-/* Applicant's name at the top of the review page: same purple tag as the cards */
 .review-page > h3 {
   color: #ffffff;
   width: fit-content;
@@ -86,20 +80,18 @@ td a {
   padding: 6px 32px;
   background-color: var(--purple-dark);
   border-radius: 10px;
-  font-size: 28px; /* smaller than the Admin Home Page heading */
+  font-size: 28px;
 }
 
-/* "Submitted" date under the name */
 .review-page > h3 + p {
   text-align: center;
   margin: 0 0 24px;
 }
 
-/* Status pills in the table, one color per status */
 .status {
   display: inline-block;
   padding: 4px 12px;
-  border-radius: 999px; /* pill shape */
+  border-radius: 999px;
   color: #ffffff;
   font-weight: bold;
   white-space: nowrap;
@@ -110,7 +102,7 @@ td a {
 .status.approved { background-color: var(--status-approved); }
 .status.denied {
   background-color: var(--status-denied);
-  color: var(--text-dark); /* white is hard to read on yellow */
+  color: var(--text-dark);
 }
 
 /* ===== Dashboard ===== */
@@ -146,11 +138,11 @@ td a {
   color: var(--text-dark);
 }
 
-/* ===== Review page: each section in an orange card ===== */
+/* ===== Review page ===== */
 .review-page {
-  max-width: 1400px; /* wider, so three columns have room */
+  max-width: 1400px;
   margin: 0 auto;
-  font-size: 1.15rem; /* bigger text on the whole review page */
+  font-size: 1.15rem;
 }
 
 .review-section {
@@ -161,7 +153,6 @@ td a {
   margin: 0 0 24px;
 }
 
-/* Purple tag, same as the form headings */
 .review-section h4 {
   color: #ffffff;
   width: fit-content;
@@ -178,7 +169,7 @@ td a {
 }
 
 .review-section strong {
-  display: block; /* label on its own line, answer under it */
+  display: block;
 }
 
 .review-section label {
@@ -192,7 +183,6 @@ td a {
   font-weight: bold;
 }
 
-/* Notes box: a sensible height, can be dragged taller */
 #adminNotes {
   min-height: 120px;
   resize: vertical;
@@ -202,18 +192,14 @@ td a {
   text-align: center;
 }
 
-/* ===== Review page layout =====
-   Phones: one column in page order.
-   Wider screens, three columns:
-     Contact, Therapist, Dog Readiness | Support Network | Review, Delete */
+/* ===== Review page layout ===== */
 @media (min-width: 1100px) {
   .review-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 24px; /* columns stretch to the same height */
+    gap: 24px;
   }
 
-  /* Stack the cards in each column */
   .review-column {
     display: flex;
     flex-direction: column;
@@ -221,32 +207,29 @@ td a {
   }
 
   .review-column .review-section {
-    margin: 0; /* the gap does the spacing */
+    margin: 0;
   }
 
-  /* The last card in each column grows, so all the bottoms line up */
   .review-column .review-section:last-child {
     flex-grow: 1;
   }
 }
 
-/* ===== Admin side menu ===== */
-/* ===== Admin menu: on the right side of the page ===== */
+/* ===== Admin menu ===== */
 .admin-nav .nav-menu {
-  justify-content: space-between; /* logo on the left, Applicants on the right */
+  justify-content: space-between;
   align-items: center;
 }
 
 .admin-home-link img {
   width: 140px;
   height: 140px;
-  object-fit: contain; /* keeps the circle round, never stretched */
+  object-fit: contain;
   flex-shrink: 0;
   border-radius: 8px;
   display: block;
 }
 
-/* Phones: smaller logo, and the table scrolls sideways instead of squishing */
 @media (max-width: 700px) {
   .admin-home > h2 {
     min-height: 0;
@@ -258,7 +241,6 @@ td a {
     height: 90px;
   }
 
-  /* Under the banner the menu is on the light panel, so use dark text */
   .admin-nav .link {
     color: var(--purple-dark);
   }
@@ -269,8 +251,6 @@ td a {
   }
 }
 
-/* Laptops: the main nav floats beside the title; the admin menu stays
-   in the page, on the left, so it never covers the content */
 @media (min-width: 1100px) {
   .admin-nav .nav-menu {
     position: static;

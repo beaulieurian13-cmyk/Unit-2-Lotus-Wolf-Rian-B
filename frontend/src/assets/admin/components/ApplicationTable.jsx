@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { formatDate, formatName, statusClass } from "../formatters.js";
 
-// Short version of the notes for the table; the full note shows on hover
 const previewNotes = (notes) => {
   if (!notes) {
     return "----";

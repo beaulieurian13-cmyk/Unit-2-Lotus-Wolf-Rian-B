@@ -24,6 +24,10 @@ public class JwtTokenUtil {
                 .compact();
     }
 
+    public String getEmailFromToken(String token) {
+        return Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody().getSubject();
+    }
+
     public boolean isTokenValid(String token) {
         try {
             Jwts.parser().setSigningKey(secret).parseClaimsJws(token);

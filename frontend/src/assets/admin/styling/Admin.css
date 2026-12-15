@@ -138,6 +138,65 @@ td a {
   color: var(--text-dark);
 }
 
+.dashboard > h3,
+.dashboard-heading {
+  color: #ffffff;
+  width: fit-content;
+  margin: 24px auto 12px;
+  padding: 6px 24px;
+  background-color: var(--status-under-review);
+  border-radius: 10px;
+  font-size: 24px;
+}
+
+.dashboard-grid .attention-card {
+  margin: 0;
+  background-color: var(--status-under-review);
+  text-align: center;
+}
+
+.attention-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.attention-list li {
+  margin-bottom: 10px;
+}
+
+.recent-table table {
+  margin-top: 0;
+}
+
+.dashboard-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--purple-dark);
+  font-weight: bold;
+}
+
+@media (min-width: 1100px) {
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-areas:
+      "attention-heading recent-heading"
+      "attention-card recent-table"
+      ". dashboard-link";
+    column-gap: 24px;
+  }
+
+  .attention-heading { grid-area: attention-heading; }
+  .recent-heading { grid-area: recent-heading; }
+  .attention-card { grid-area: attention-card; }
+  .recent-table { grid-area: recent-table; }
+  .dashboard-link {
+    grid-area: dashboard-link;
+    justify-self: start;
+  }
+}
+
 /* ===== Review page ===== */
 .review-page {
   max-width: 1400px;

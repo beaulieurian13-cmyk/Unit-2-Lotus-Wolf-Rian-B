@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Link } from "react-router";
 import API_URL from "../../../config/api.js";
+import AuthContext from "../../../context/AuthContext.js";
 import STATUSES from "../statuses.js";
 import { formatDate, formatName, statusClass } from "../formatters.js";
 import ApplicationTable from "../components/ApplicationTable.jsx";
@@ -9,11 +10,18 @@ const Dashboard = () => {
   const [applications, setApplications] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const { auth, logout } = useContext(AuthContext);
 
   useEffect(() => {
     const receiveApplications = async () => {
       try {
-        const response = await fetch(`${API_URL}/intakes`);
+        const response = await fetch(`${API_URL}/intakes`, {
+          headers: { Authorization: `Bearer ${auth.token}` },
+        });
+        if (response.status === 401 || response.status === 403) {
+          logout();
+          return;
+        }
         if (!response.ok) {
           throw new Error(`Status ${response.status}`);
         }
@@ -26,7 +34,7 @@ const Dashboard = () => {
       }
     };
     receiveApplications();
-  }, []);
+  }, [auth.token, logout]);
 
   const countStatus = (status) => {
     return applications.filter((application) => application.status === status)

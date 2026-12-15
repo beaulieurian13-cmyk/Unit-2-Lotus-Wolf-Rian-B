@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams, Link, useNavigate } from "react-router";
 import API_URL from "../../../config/api.js";
+import AuthContext from "../../../context/AuthContext.js";
 import STATUSES from "../statuses.js";
 import Select from "../../component/application/form-structure/type/Select.jsx";
 import Button from "../../component/application/form-structure/FormButton.jsx";
@@ -20,6 +21,7 @@ const showText = (text) => {
 const Review = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { auth, logout } = useContext(AuthContext);
 
   const [details, setDetails] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -32,7 +34,13 @@ const Review = () => {
   useEffect(() => {
     const receiveDetails = async () => {
       try {
-        const response = await fetch(`${API_URL}/intakes/${id}`);
+        const response = await fetch(`${API_URL}/intakes/${id}`, {
+          headers: { Authorization: `Bearer ${auth.token}` },
+        });
+        if (response.status === 401 || response.status === 403) {
+          logout();
+          return;
+        }
         if (!response.ok) {
           throw new Error(`Status ${response.status}`);
         }
@@ -49,15 +57,22 @@ const Review = () => {
       }
     };
     receiveDetails();
-  }, [id]);
+  }, [id, auth.token, logout]);
 
   const handleSave = async () => {
     try {
       const response = await fetch(`${API_URL}/intakes/${id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${auth.token}`,
+        },
         body: JSON.stringify({ status, adminNotes }),
       });
+      if (response.status === 401 || response.status === 403) {
+        logout();
+        return;
+      }
       if (!response.ok) {
         throw new Error(`Status ${response.status}`);
       }
@@ -71,7 +86,12 @@ const Review = () => {
     try {
       const response = await fetch(`${API_URL}/intakes/${id}`, {
         method: "DELETE",
+        headers: { Authorization: `Bearer ${auth.token}` },
       });
+      if (response.status === 401 || response.status === 403) {
+        logout();
+        return;
+      }
       if (!response.ok) {
         throw new Error(`Status ${response.status}`);
       }
@@ -79,6 +99,23 @@ const Review = () => {
     } catch {
       setConfirmDelete(false);
       setPopupMessage("Couldn't delete this application. Please try again.");
+    }
+  };
+
+  const handleViewLetter = async () => {
+    const newTab = window.open("", "_blank");
+    try {
+      const response = await fetch(`${API_URL}/intakes/${id}/letter`, {
+        headers: { Authorization: `Bearer ${auth.token}` },
+      });
+      if (!response.ok) {
+        throw new Error(`Status ${response.status}`);
+      }
+      const pdf = await response.blob();
+      newTab.location.href = URL.createObjectURL(pdf);
+    } catch {
+      newTab.close();
+      setPopupMessage("Couldn't open the letter. Please try again.");
     }
   };
 
@@ -197,13 +234,12 @@ const Review = () => {
         <p>
           <strong>Letter:</strong>{" "}
           {details.hasLetter ? (
-            <a
-              href={`${API_URL}/intakes/${id}/letter`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View PDF
-            </a>
+            <Button
+              id="view-letter"
+              type="button"
+              label="View PDF"
+              handleClick={handleViewLetter}
+            />
           ) : (
             "Not uploaded"
           )}

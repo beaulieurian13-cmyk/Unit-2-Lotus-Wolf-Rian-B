@@ -1,0 +1,154 @@
+/* ===== Admin pages (list and review) ===== */
+
+/* Status dropdowns: small, not full width */
+#statusFilter,
+#status {
+  align-self: flex-start;
+  width: auto;
+  min-width: 180px;
+  padding: 6px 10px;
+  border: 2px solid var(--purple-dark);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text-dark);
+  font: inherit;
+}
+
+/* ===== Applications table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden; /* keeps the rounded corners */
+  margin-top: 16px;
+}
+
+th {
+  background-color: var(--purple-dark);
+  color: #ffffff;
+  text-align: left;
+  padding: 12px 16px;
+}
+
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--purple-light);
+}
+
+tbody tr:hover {
+  background-color: var(--purple-light);
+}
+
+td a {
+  color: var(--purple-dark);
+  font-weight: bold;
+}
+
+/* Applicant's name at the top of the review page: same purple tag as the cards */
+.review-page > h3 {
+  color: #ffffff;
+  width: fit-content;
+  margin: 16px auto 8px;
+  padding: 6px 32px;
+  background-color: var(--purple-dark);
+  border-radius: 10px;
+  font-size: 34px;
+}
+
+/* "Submitted" date under the name */
+.review-page > h3 + p {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+/* ===== Review page: each section in an orange card ===== */
+.review-page {
+  max-width: 1400px; /* wider, so three columns have room */
+  margin: 0 auto;
+  font-size: 1.15rem; /* bigger text on the whole review page */
+}
+
+.review-section {
+  background-color: var(--orange-card);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 0 0 24px;
+}
+
+/* Purple tag, same as the form headings */
+.review-section h4 {
+  color: #ffffff;
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 6px 24px;
+  background-color: var(--purple-dark);
+  border-radius: 10px;
+  font-size: 28px;
+}
+
+.review-section p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.review-section strong {
+  display: block; /* label on its own line, answer under it */
+}
+
+.review-section label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.review-section a {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Notes box: a sensible height, can be dragged taller */
+#adminNotes {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.review-delete {
+  text-align: center;
+}
+
+/* ===== Review page layout =====
+   Phones: one column in page order.
+   Wider screens, three columns:
+     Contact, Therapist, Dog Readiness | Support Network | Review, Delete */
+@media (min-width: 900px) {
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px; /* columns stretch to the same height */
+  }
+
+  /* Stack the cards in each column */
+  .review-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .review-column .review-section {
+    margin: 0; /* the gap does the spacing */
+  }
+
+  /* The last card in each column grows, so all the bottoms line up */
+  .review-column .review-section:last-child {
+    flex-grow: 1;
+  }
+}
+
+/* ===== Admin side menu ===== */
+@media (min-width: 1100px) {
+  .admin-nav .nav-menu {
+    top: 35%; /* a little higher than the main nav (50%) */
+  }
+}

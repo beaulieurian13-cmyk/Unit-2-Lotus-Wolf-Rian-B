@@ -38,6 +38,16 @@ const Footer = () => {
           <p>In an emergency, call 911.</p>
         </div>
 
+        <div className="footer-tagline">
+          <p>
+            From the Mud,
+            <br />
+            We Rise.
+            <br />
+            Together, We Walk.
+          </p>
+        </div>
+
         <div className="footer-logo">
           <Link to="/admin">
             <img

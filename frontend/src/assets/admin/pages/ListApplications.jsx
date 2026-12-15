@@ -96,7 +96,13 @@ const ListApplications = () => {
                   )}
                 </td>
                 <td>{formatDate(application.submittedAt)}</td>
-                <td>{application.status}</td>
+                <td>
+                  <span
+                    className={`status ${application.status.toLowerCase().replace(" ", "-")}`}
+                  >
+                    {application.status}
+                  </span>
+                </td>
                 <td title={application.adminNotes}>
                   {previewNotes(application.adminNotes)}
                 </td>

@@ -6,6 +6,21 @@
   padding: 20px;
 }
 
+/* Space between the page title and the first orange card */
+.application-form > h2 {
+  font-size: 34px;
+  margin-bottom: 28px;
+
+  /* Purple tag behind the title, with no glow so the letters stay sharp */
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 8px 32px;
+  background-color: var(--purple-dark);
+  border-radius: 12px;
+  text-shadow: none;
+}
+
 .applicant-info,
 .service-dog-readiness {
   display: block;
@@ -24,8 +39,14 @@
 
 .form-section h3 {
   color: #ffffff;
-  text-align: left;
-  margin-bottom: 12px;
+  text-align: center;
+
+  /* Purple tag behind each form heading, centered */
+  width: fit-content;
+  margin: 0 auto 20px;
+  padding: 6px 24px;
+  background-color: var(--purple-dark);
+  border-radius: 10px;
 }
 
 /* ===== Two-column grid ===== */
@@ -39,6 +60,11 @@
 .form-grid > p,
 .form-field.full {
   grid-column: 1 / -1;
+}
+
+/* Directions at the top of each card */
+.form-grid > p:first-child {
+  text-align: center;
 }
 
 .form-field {
@@ -173,7 +199,7 @@ textarea:focus {
   padding: 0.9rem 1.25rem;
   background-color: #120e33;
   color: #ffffff;
-  border-left: 6px solid #b84a12;
+  border-left: 6px solid var(--orange);
   border-radius: 8px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   animation: form-update-error-slide-up 0.3s ease-out;
@@ -230,10 +256,7 @@ button:hover {
   margin-left: auto;
 }
 
-.thank-you {
-  text-align: center;
-}
-
+/* Thank You and Not Found pages (Message.jsx) */
 .thank-you {
   text-align: center;
   min-height: 60vh;
@@ -241,6 +264,25 @@ button:hover {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.thank-you h2 {
+  font-size: 2.5rem;
+}
+
+.thank-you p {
+  font-size: 1.35rem;
+  max-width: 40ch;
+  line-height: 1.5;
+  color: var(--blue-dark);
+}
+
+.thank-you-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 /* ===== Media queries ===== */
 

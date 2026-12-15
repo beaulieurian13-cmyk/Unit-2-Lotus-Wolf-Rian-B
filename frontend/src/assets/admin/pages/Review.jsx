@@ -99,67 +99,14 @@ const Review = () => {
 
   return (
     <div className="review-page">
-      <Link to="/admin/applications">← Back to applications</Link>
-
       <h3>
         {details.firstName} {details.lastName}
         {details.preferredName && ` (${details.preferredName})`}
       </h3>
       <p>Submitted {new Date(intake.submittedAt).toLocaleDateString()}</p>
-      <section className="review-section">
-        <h4>Review</h4>
-        <Select
-          id="status"
-          label="Status"
-          value={status}
-          options={STATUSES}
-          handleChange={(event) => setStatus(event.target.value)}
-        />
-
-        <label htmlFor="adminNotes">Notes</label>
-        <textarea
-          id="adminNotes"
-          value={adminNotes}
-          maxLength={1000}
-          onChange={(event) => setAdminNotes(event.target.value)}
-        />
-
-        <div className="button-container">
-          <Button
-            id="save"
-            type="button"
-            label="Save Changes"
-            handleClick={handleSave}
-          />
-          {!confirmDelete && (
-            <Button
-              id="delete"
-              type="button"
-              label="Delete Application"
-              handleClick={() => setConfirmDelete(true)}
-            />
-          )}
-        </div>
-
-        {confirmDelete && (
-          <div className="delete-confirm">
-            <p>Delete this application permanently? This can't be undone.</p>
-            <Button
-              id="confirm-delete"
-              type="button"
-              label="Yes, Delete"
-              handleClick={handleDelete}
-            />
-            <Button
-              id="cancel-delete"
-              type="button"
-              label="Cancel"
-              handleClick={() => setConfirmDelete(false)}
-            />
-          </div>
-        )}
-      </section>
-      <section className="review-section">
+      <div className="review-grid">
+      <div className="review-column">
+      <section className="review-section review-info">
         <h4>Contact</h4>
         <p>
           <strong>Email:</strong> {showText(details.email)}
@@ -173,8 +120,7 @@ const Review = () => {
           {showText(details.zipCode)}
         </p>
       </section>
-
-      <section className="review-section">
+      <section className="review-section review-dog">
         <h4>Service Dog Readiness</h4>
         <p>
           <strong>Has owned a dog:</strong> {yesNo(intake.ownedDog)}
@@ -200,8 +146,9 @@ const Review = () => {
           <strong>Dog care:</strong> {showText(intake.dogCare)}
         </p>
       </section>
-
-      <section className="review-section">
+      </div>
+      <div className="review-column">
+      <section className="review-section review-support">
         <h4>Support Network</h4>
         <p>
           <strong>Household support:</strong>{" "}
@@ -234,8 +181,9 @@ const Review = () => {
           {showText(intake.emergencyPhone)}
         </p>
       </section>
-
-      <section className="review-section">
+      </div>
+      <div className="review-column">
+      <section className="review-section review-therapist">
         <h4>Therapist</h4>
         <p>
           <strong>Has a therapist:</strong> {yesNo(intake.hasTherapist)}
@@ -261,6 +209,64 @@ const Review = () => {
           )}
         </p>
       </section>
+      <section className="review-section review-box">
+        <h4>Review</h4>
+        <Select
+          id="status"
+          label="Status"
+          value={status}
+          options={STATUSES}
+          handleChange={(event) => setStatus(event.target.value)}
+        />
+
+        <label htmlFor="adminNotes">Notes</label>
+        <textarea
+          id="adminNotes"
+          value={adminNotes}
+          maxLength={1000}
+          onChange={(event) => setAdminNotes(event.target.value)}
+        />
+
+        <div className="button-container">
+          <Button
+            id="save"
+            type="button"
+            label="Save Changes"
+            handleClick={handleSave}
+          />
+        </div>
+
+      </section>
+      <section className="review-section review-delete">
+        <h4>Delete</h4>
+        {!confirmDelete && (
+          <Button
+            id="delete"
+            type="button"
+            label="Delete Application"
+            handleClick={() => setConfirmDelete(true)}
+          />
+        )}
+        {confirmDelete && (
+          <div className="delete-confirm">
+            <p>Delete this application permanently? This can't be undone.</p>
+            <Button
+              id="confirm-delete"
+              type="button"
+              label="Yes, Delete"
+              handleClick={handleDelete}
+            />
+            <Button
+              id="cancel-delete"
+              type="button"
+              label="Cancel"
+              handleClick={() => setConfirmDelete(false)}
+            />
+          </div>
+        )}
+      </section>
+      </div>
+      </div>
       <FormUpdateError
         message={popupMessage}
         onClose={() => setPopupMessage("")}

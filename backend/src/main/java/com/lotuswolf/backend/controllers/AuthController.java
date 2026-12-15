@@ -5,6 +5,7 @@ import com.lotuswolf.backend.dto.response.LoginResponseDTO;
 import com.lotuswolf.backend.models.User;
 import com.lotuswolf.backend.repositories.UserRepository;
 import com.lotuswolf.backend.utils.JwtTokenUtil;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,7 +27,7 @@ public class AuthController {
 
     // POST http://localhost:8080/api/auth/login
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO login) {
+    public ResponseEntity<LoginResponseDTO> login(@Valid @RequestBody LoginRequestDTO login) {
         User user = userRepository.findByEmail(login.getEmail()).orElse(null);
         if (user == null
                 || !"ADMIN".equals(user.getRole())

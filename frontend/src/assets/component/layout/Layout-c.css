@@ -36,7 +36,7 @@ footer {
   justify-content: flex-start;
   gap: 20px;
   margin: 0;
-  padding: 35px 16px; /* 16px keeps the links off the screen edge */
+  padding: 35px 16px;
 }
 
 .link {
@@ -62,8 +62,8 @@ footer {
 /* ===== Footer ===== */
 .Footer {
   display: grid;
-  grid-template-columns: repeat(4, auto); /* Contact | tagline | logo | Need Support */
-  justify-content: space-between; /* same gap between each part */
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
   gap: 32px;
   align-items: center;
   max-width: 1200px;
@@ -94,7 +94,7 @@ footer {
 }
 
 .footer-crisis {
-  grid-column: 4; /* right column */
+  grid-column: 4;
   justify-self: end;
   border-left: 3px solid var(--orange);
   padding-left: 24px;
@@ -112,7 +112,7 @@ footer {
 .footer-tagline {
   grid-column: 2;
   grid-row: 1;
-  justify-self: center; /* middle of the space between Contact and the logo */
+  justify-self: center;
 }
 
 .footer-tagline p {
@@ -158,12 +158,12 @@ footer {
   .header-branding img {
     top: 50%;
     transform: translateY(-50%);
-    right: 150px; /* about 4 cm in from the edge */
+    right: 150px;
   }
 
   .nav-menu {
     position: absolute;
-    left: 75px; /* about 2 cm in from the edge */
+    left: 75px;
     top: 50%;
     transform: translateY(-50%);
     flex-direction: column;
@@ -181,8 +181,6 @@ footer {
     margin-left: 80px;
   }
 
-  /* Footer: use the full width so Contact and Need Support sit far from the logo,
-     with about 1 inch of space from each edge */
   .Footer {
     max-width: none;
     padding-left: 96px;
@@ -198,7 +196,6 @@ footer {
   }
 }
 
-/* Tablets: logo sits beside the title instead of on top of it */
 @media (min-width: 701px) and (max-width: 1099px) {
   .header-branding {
     gap: 16px;

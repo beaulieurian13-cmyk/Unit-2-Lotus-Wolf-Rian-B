@@ -1,32 +1,8 @@
 import { useState, useEffect } from "react";
 import API_URL from "../../../config/api.js";
-import { Link } from "react-router";
 import STATUSES from "../statuses.js";
 import Select from "../../component/application/form-structure/type/Select.jsx";
-
-const formatDate = (dateText) => {
-  return new Date(dateText).toLocaleDateString();
-};
-
-const formatName = (firstName, lastName, preferredName) => {
-  let fullName = firstName + " " + lastName;
-  if (preferredName && preferredName.trim() !== firstName.trim()) {
-    fullName = fullName + " (" + preferredName + ")";
-  }
-
-  return fullName;
-};
-
-const previewNotes = (notes) => {
-  if (!notes) {
-    return "----";
-  }
-
-  if (notes.length > 40) {
-    return notes.slice(0, 40) + "...";
-  }
-  return notes;
-};
+import ApplicationTable from "../components/ApplicationTable.jsx";
 
 const ListApplications = () => {
   const [applications, setApplications] = useState([]);
@@ -75,44 +51,7 @@ const ListApplications = () => {
       )}
 
       {!isLoading && shownApplications.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Date</th>
-              <th>Status</th>
-              <th>Notes</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {shownApplications.map((application) => (
-              <tr key={application.id}>
-                <td>
-                  {formatName(
-                    application.firstName,
-                    application.lastName,
-                    application.preferredName,
-                  )}
-                </td>
-                <td>{formatDate(application.submittedAt)}</td>
-                <td>
-                  <span
-                    className={`status ${application.status.toLowerCase().replace(" ", "-")}`}
-                  >
-                    {application.status}
-                  </span>
-                </td>
-                <td title={application.adminNotes}>
-                  {previewNotes(application.adminNotes)}
-                </td>
-                <td>
-                  <Link to={`/admin/applications/${application.id}`}>View</Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ApplicationTable applications={shownApplications} showNotes />
       )}
     </div>
   );

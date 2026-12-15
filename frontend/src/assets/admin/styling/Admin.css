@@ -1,5 +1,10 @@
 /* ===== Admin pages (list and review) ===== */
 
+/* Page heading */
+.admin-home > h2 {
+  font-size: 40px;
+}
+
 /* Status dropdowns: small, not full width */
 #statusFilter,
 #status {
@@ -53,7 +58,7 @@ td a {
   padding: 6px 32px;
   background-color: var(--purple-dark);
   border-radius: 10px;
-  font-size: 34px;
+  font-size: 28px; /* smaller than the Admin Home Page heading */
 }
 
 /* "Submitted" date under the name */
@@ -85,7 +90,7 @@ td a {
   padding: 6px 24px;
   background-color: var(--purple-dark);
   border-radius: 10px;
-  font-size: 28px;
+  font-size: 24px;
 }
 
 .review-section p {
@@ -122,7 +127,7 @@ td a {
    Phones: one column in page order.
    Wider screens, three columns:
      Contact, Therapist, Dog Readiness | Support Network | Review, Delete */
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .review-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -147,8 +152,26 @@ td a {
 }
 
 /* ===== Admin side menu ===== */
+/* Phones: the table scrolls sideways instead of squishing */
+@media (max-width: 700px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Laptops: the main nav floats beside the title; the admin menu stays
+   in the page, on the left, so it never covers the content */
 @media (min-width: 1100px) {
   .admin-nav .nav-menu {
-    top: 35%; /* a little higher than the main nav (50%) */
+    position: static;
+    transform: none;
+    flex-direction: row;
+    padding: 12px 0;
+  }
+
+  .admin-nav .nav-menu li:nth-child(2),
+  .admin-nav .nav-menu li:nth-child(3) {
+    margin-left: 0;
   }
 }

@@ -36,7 +36,7 @@ footer {
   justify-content: flex-start;
   gap: 20px;
   margin: 0;
-  padding: 35px 0px;
+  padding: 35px 16px; /* 16px keeps the links off the screen edge */
 }
 
 .link {
@@ -195,6 +195,24 @@ footer {
     color: var(--orange);
     -webkit-text-stroke: 0.75px #ffffff;
     paint-order: stroke fill;
+  }
+}
+
+/* Tablets: logo sits beside the title instead of on top of it */
+@media (min-width: 701px) and (max-width: 1099px) {
+  .header-branding {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .header-branding h1 {
+    font-size: 36px;
+  }
+
+  .header-branding img {
+    position: static;
+    width: 90px;
+    height: 90px;
   }
 }
 

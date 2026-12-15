@@ -4,7 +4,7 @@ import "../admin/styling/Admin.css";
 
 const AdminHome = () => {
   return (
-    <div>
+    <div className="admin-home">
       <h2>Admin Home Page</h2>
       <AdminNavMenu />
       <Outlet />

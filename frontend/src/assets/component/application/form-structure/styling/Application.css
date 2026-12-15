@@ -8,7 +8,7 @@
 
 /* Space between the page title and the first orange card */
 .application-form > h2 {
-  font-size: 40px;
+  font-size: 34px;
   margin-bottom: 28px;
 
   /* Purple tag behind the title, with no glow so the letters stay sharp */
@@ -199,7 +199,7 @@ textarea:focus {
   padding: 0.9rem 1.25rem;
   background-color: #120e33;
   color: #ffffff;
-  border-left: 6px solid #b84a12;
+  border-left: 6px solid var(--orange);
   border-radius: 8px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   animation: form-update-error-slide-up 0.3s ease-out;

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import ListApplications from "./assets/admin/pages/ListApplications.jsx";
 import Review from "./assets/admin/pages/Review.jsx";
-import AdminHome from "./assets/pages/AdminHome.jsx";
-import NotFound from "./assets/pages/NotFound.jsx";
+import AdminHome from "./assets/admin/pages/AdminHome.jsx";
+import NotFound from "./assets/public-pages/NotFound.jsx";
 import Header from "./assets/component/layout/Header-c.jsx";
 import Footer from "./assets/component/layout/Footer-c.jsx";
-import HomePage from "./assets/pages/Home.jsx";
-import AboutPage from "./assets/pages/About.jsx";
-import ApplicationHome from "./assets/pages/ApplicationHome.jsx";
+import HomePage from "./assets/public-pages/Home.jsx";
+import AboutPage from "./assets/public-pages/About.jsx";
+import ApplicationHome from "./assets/public-pages/ApplicationHome.jsx";
 import { Routes, Route } from "react-router";
 import "./index.css";
 import ThankYou from "./assets/component/application/pages/ThankYou.jsx";

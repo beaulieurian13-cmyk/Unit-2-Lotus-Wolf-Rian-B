@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
-import AdminNavMenu from "../admin/styling/AdminNavMenu.jsx";
-import "../admin/styling/Admin.css";
+import AdminNavMenu from "../components/AdminNavMenu.jsx";
+import "../styling/Admin.css";
 
 const AdminHome = () => {
   return (

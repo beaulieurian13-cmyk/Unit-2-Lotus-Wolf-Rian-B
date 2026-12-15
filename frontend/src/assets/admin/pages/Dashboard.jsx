@@ -59,20 +59,7 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
-      <h3>Welcome</h3>
-
-      <div className="count-cards">
-        <div className="count-card">
-          <p className="count-number">{applications.length}</p>
-          <p>Total</p>
-        </div>
-        {STATUSES.map((status) => (
-          <div key={status} className={`count-card ${statusClass(status)}`}>
-            <p className="count-number">{countStatus(status)}</p>
-            <p>{status}</p>
-          </div>
-        ))}
-      </div>
+      <h3>From the Mud, We Rise. Together, We Walk.</h3>
 
       <div className="dashboard-grid">
         <h4 className="dashboard-heading attention-heading">
@@ -94,6 +81,10 @@ const Dashboard = () => {
               </li>
             ))}
           </ul>
+          <div className="count-card total-card">
+            <p className="count-number">{applications.length}</p>
+            <p>Total Applications</p>
+          </div>
         </section>
 
         <h4 className="dashboard-heading recent-heading">Recent Applications</h4>
@@ -107,6 +98,15 @@ const Dashboard = () => {
         <Link className="dashboard-link" to="/admin/applications">
           View all applications →
         </Link>
+      </div>
+
+      <div className="count-cards">
+        {STATUSES.map((status) => (
+          <div key={status} className={`count-card ${statusClass(status)}`}>
+            <p className="count-number">{countStatus(status)}</p>
+            <p>{status}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

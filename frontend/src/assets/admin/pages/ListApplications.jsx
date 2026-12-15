@@ -43,14 +43,16 @@ const ListApplications = () => {
   }
   return (
     <div>
-      <h3>Applicant's Applications</h3>
-      <Select
-        id="statusFilter"
-        label="Show:"
-        value={selectedStatus}
-        options={["All", ...STATUSES]}
-        handleChange={(event) => setSelectedStatus(event.target.value)}
-      />
+      <h3 className="dashboard-heading list-heading">Applications</h3>
+      <div className="status-filter">
+        <Select
+          id="statusFilter"
+          label="View:"
+          value={selectedStatus}
+          options={["All", ...STATUSES]}
+          handleChange={(event) => setSelectedStatus(event.target.value)}
+        />
+      </div>
       {isLoading && <p>Loading...</p>}
       {errorMessage && <p>{errorMessage}</p>}
 
